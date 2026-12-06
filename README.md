@@ -8,6 +8,8 @@ An automated pipeline (v0.3.0) that turns public-domain / Creative Commons knowl
 
 No released videos, no deployment record, and no evidence in the repo that the full pipeline has run end-to-end to a published upload. Treat it as a working prototype, not a proven factory.
 
+**Test health (2026-12-05):** full suite green — 106 passed (was 97/106: a missing `typing.Optional/List` import in `src/api_router.py` broke GenerateRequest under Python 3.15 lazy annotations; fixed). Verified locally on Python 3.15.2.
+
 ## What's in here
 
 - `main.py` — entry point; `src/worker.py` — job worker; `src/config.py` — configuration

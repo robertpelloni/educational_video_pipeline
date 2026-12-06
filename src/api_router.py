@@ -9,7 +9,10 @@ from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
 from fastapi import Request
 from pydantic import BaseModel, Field, field_validator
-from typing import Any
+# Optional/List are used in GenerateRequest annotations; under Python 3.14+ lazy
+# annotations the missing names only explode at TypeAdapter build time (caught in
+# tests/test_api.py), so import them explicitly rather than relying on Any alone.
+from typing import Any, List, Optional
 
 from src.worker import run_pipeline_task
 
