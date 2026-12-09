@@ -59,6 +59,14 @@ def kill_process_by_pattern(patterns):
                         pass
                     except PermissionError:
                         logger.warning(f"Permission denied to kill PID {pid_str}")
+        except FileNotFoundError:
+            # Loud failure 2026-12-08: pgrep is POSIX-only. The old broad except
+            # swallowed this, so "Quit All Services" on a non-POSIX host logged
+            # nothing useful and stopped NOTHING while claiming success.
+            logger.error(
+                "pgrep not available on this platform - cannot stop services "
+                f"(pattern '{pattern}'). Quit-All is POSIX-only (run under WSL/git-bash)."
+            )
         except Exception as e:
             logger.error(f"Error terminating process with pattern '{pattern}': {e}")
     return killed
@@ -106,7 +114,9 @@ def stop_all_services(icon=None):
     """Terminates uvicorn, redis-server, celery workers, and tray icon."""
     logger.info("Stopping all video pipeline services...")
     kill_process_by_pattern(
-        ["uvicorn.*src.api_router", "celery.*src.worker", "redis-server"]
+        # Narrowed 2026-12-08: `redis-server` alone matched EVERY redis on the
+        # machine (shared-service blast radius). Only kill OURS (port 6380).
+        ["uvicorn.*src.api_router", "celery.*src.worker", "redis-server.*--port 6380"]
     )
     if icon is not None:
         try:
