@@ -41,9 +41,10 @@ We have successfully built the foundation for an **Automated Educational Video C
 2. Review `IDEAS.md` for potential architectural pivots (like a Rust rewrite of the FFmpeg engine) or frontend expansions.
 3. The core framework is completely built. The final logical steps would involve replacing the analytics API stub with a production implementation and verifying credentials across all newly integrated publisher modules (TikTok, Instagram, Twitter).
 
-## 2026-12-21 Loop Delta (execution-UNVERIFIED: shell unavailable, tests not run)
-- Ducking passthrough: `GenerateRequest.global_music_volume_db` (clamped [-30,-6]) -> `run_pipeline_task` 6th arg -> `config["global_music_volume_db"]` override; `useDataFetch` + `App.jsx` send `duckingDb`; `openapi.json` parity hand-edited; `tests/test_api.py` gains passthrough + clamp tests plus 6-arg fix.
+## 2026-12-21 Loop Delta (VERIFIED: 124 passed, pushed 101acf4)
+- Ducking passthrough: `GenerateRequest.global_music_volume_db` (clamped [-30,-6]) -> `run_pipeline_task` 6th arg -> `config["global_music_volume_db"]` override; `useDataFetch` + `App.jsx` send `duckingDb`; `openapi.json` regenerated from live app (keys include `global_music_volume_db`); `tests/test_api.py` gains passthrough + clamp tests plus 5-arg -> 6-arg assertion fixes (2 sites).
 - Single surface: removed duplicate top quick-form/result banners from `App.jsx`; studio card is the one UI.
-- Not run: `pytest`, builds, git push, Edge route crawl writes, Muse.ai sweep (no Muse.ai tab in `:9222/json/list`).
+- Verified: `pytest tests/test_api.py` 30 passed; full suite 124 passed; `GET /status` 200 (`api_version 0.3.1`, `redis_connected False` — no broker running); route matrix via TestClient: `POST /generate` no-creds 401, `GET /tasks/blank` 400, `POST /orders` blank 400. Committed + pushed as `101acf4` on top of `origin/main` after rebase (remote doc commits preserved; other dirty files left unstaged).
+- Edge CDP `:9222/json/list`: no Muse.ai tab and no project tab — only Borg (`127.0.0.1:3200` dashboard + ui-parity) and HyperNexus (`127.0.0.1:7779`) pages plus extension workers. No Muse.ai sweep posted; no tabs touched. Live `127.0.0.1:8000` not running (connection refused), so crawl used TestClient, not a live browser pass.
 
 Resume executing recommendations sequentially and autonomously based on the `ROADMAP.md`!
