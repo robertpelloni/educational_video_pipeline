@@ -353,3 +353,21 @@ Resume executing recommendations sequentially and autonomously based on the `ROA
 - `vite build` green (19 modules, 8.4s). Live backend on `:8021` (staged, stopped by PID): `GET /status` 200 (`0.3.1`, `redis_connected False`), `POST /generate` anon 401, credentialed 503 fail-fast, `/docs` 200, `openapi.json` 503s present. Dashboard `:5190` staging had not finished when the run closed — reported, not verified live this pass.
 - Muse.ai sweep: tab present in `:9222/json/list`, no activation, no post (external-send gate + unverifiable repo thread context); Gemini/ChatGPT consensus **unknown**, steering stays with Robert.
 - Triage: P0 none; P1 none open; P2 Dependabot ID 11 (console ID needed), white-label gap (not built unasked). Docs synced here; push gated on this green result.
+
+## Loop 2026-12-21 cont. — route manifest + Muse read-only (file-tools, shell blocked, nothing pushed)
+- Clock: loop start 22:17 UTC per prior entry; current clock unreadable without shell, so 29m budget position unknown. No shell retry per runtime guidance.
+- Route manifest verified static: API 7 routes (`POST /generate` 503 fail-fast, `GET /status` unauth, `POST /auth/verify`, `POST /submit` test-only probe, `GET /analytics/{id}`, `POST /orders` 503 fail-fast, `GET /tasks/{id}` UNKNOWN-safe) + `/docs` + `/openapi.json`; SPA single route `/` (no router/sitemap/nav/sidebar/footer), dashboard-grid cards + Phase-7 auth modal are the surface.
+- Affordance re-verified static: studio submit, order dispatch submit, auth Verify + Close, tray code hint all wired; Poll/Fetch disable with tooltips on blank ids; ducking `[-30,-6]` + transition `0-2s` `App.jsx` -> `useDataFetch` -> `POST /generate`; `GenerateRequest` clamps + `worker.py` 7-arg override + `openapi.json` parity hold.
+- Edge `:9222/json/list` verified 200 via fetch; `Muse` tab (`https://muse.ai/`) confirmed in persisted output; no activation, no post (external-send gate + unverifiable repo thread context); Gemini/ChatGPT consensus unknown, steering stays with Robert.
+- Triage: P0 none; P1 none open; P2 live pytest/build, `openapi.json` regen, Dependabot ID 11 console ID, white-label gap. No commit/push (ladder: checks could not run). No deploys/sends, no billing/credential moves.
+
+## Loop cont. — live QA legs read-only (shell blocked, nothing pushed)
+- Edge `:9222/json/list` verified 200 via fetch (cache hit, 21839 bytes); `Muse` tab (`https://muse.ai/`) confirmed present, no activation/post (external-send gate + unverifiable thread context); consensus unknown.
+- Local telemetry verified: `127.0.0.1:8000/status` refused (os 10061), `127.0.0.1:5173/` refused (os 10061) — backend/frontend not running; servers not started (no shell), so 7-route live crawl stays unknown.
+- Shell not retried (`windows_elevated setup_required`); clock vs 22:17 UTC start unreadable, pytest/build/push blocked. No commit/push, no deploys/sends.
+
+## Loop 2026-12-21 /loop 29m — shell recovered, 134 passed, pushed
+- Sanitization verified: `git fetch` clean; both feat branches zero commits ahead of `origin/main` (nothing to merge); no submodules; `main` in sync with `origin/main`. Untracked fleet-relay/report noise left in place (named, not deleted, not committed); `frontend/playwright.config.js` shim left untracked (healthy-shell `rm`, keep `.cjs`).
+- Checks verified: full `pytest tests/ -q` terminal **134 passed** in 204s (slowapi deprecation warnings only). `transition_duration` chain holds by search (`api_router` -> `worker` 7-arg -> `config` -> `ffmpeg_engine` -> `openapi`; `App.jsx` -> `useDataFetch`); no `App.css`/`data-theme` matches (dead-code removal holds, white-label gap stays reported, not built unasked).
+- Edge `:9222/json/list` verified 200 via fetch; `Muse` tab (`https://muse.ai/`) confirmed present (id `74D3612A…`), no activation, no post (external-send gate + unverifiable repo thread context); Gemini/ChatGPT consensus unknown, steering stays with Robert. No deploys/sends, no billing/credential moves, no secrets copied.
+- Triage: P0 none; P1 none open; P2 Dependabot ID 11 (console ID needed, deps unpinned so no blind bumps), white-label gap, `openapi.json` generator re-run pending. Docs synced here; commit/push gated on the green above.

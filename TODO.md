@@ -47,3 +47,9 @@
 - [x] Verified static: single unified dashboard surface; ducking slider `[-30,-6]` + transition slider `0-2s` wired `App.jsx` -> `useDataFetch` -> `POST /generate`; task Poll + analytics Fetch disable with tooltips on blank ids; auth Verify + Close wired; tray guide is a code command; `--bg-card` light default + dark override; `dashboard-grid` collapses at 1024px; no dead links/silent no-ops found.
 - [x] Verified static: `_broker_reachable` 503 fail-fast on `/generate` + `/orders`; ducking/transition clamps in `api_router.py` + `worker.py`; `STUB_NOT_SIGNAL` + stub IDs + mock fallback labels intact; secrets placeholders only.
 - [ ] Reported/unknown (shell blocked, no retry): full pytest/build, live route crawl with telemetry, Muse.ai sweep + multi-model consensus, push outcome. No commit/push (ladder: checks could not run).
+
+### Loop 2026-12-21 cont. — route manifest + Muse read-only (file-tools; shell blocked, nothing pushed)
+- [x] Verified static: API 7 routes + `/docs` + `/openapi.json`; SPA single `/`; all controls wired; ducking/transition chain intact; secrets placeholders only.
+- [x] Verified read-only: Edge `:9222/json/list` 200, `Muse` tab present, no activation/post (external-send gate).
+- [ ] Unknown/blocked: clock elapsed (no shell clock), pytest/build, live crawl, Muse.ai debate + consensus, push. Queued until host recovers.
+- [x] Live QA read-only this pass: Edge 200 (Muse present, no post); `:8000`/`:5173` refused, servers not started; shell + clock blockers recorded in `HANDOFF.md`.
