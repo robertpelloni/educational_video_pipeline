@@ -47,4 +47,9 @@ We have successfully built the foundation for an **Automated Educational Video C
 - Verified: `pytest tests/test_api.py` 30 passed; full suite 124 passed; `GET /status` 200 (`api_version 0.3.1`, `redis_connected False` — no broker running); route matrix via TestClient: `POST /generate` no-creds 401, `GET /tasks/blank` 400, `POST /orders` blank 400. Committed + pushed as `101acf4` on top of `origin/main` after rebase (remote doc commits preserved; other dirty files left unstaged).
 - Edge CDP `:9222/json/list`: no Muse.ai tab and no project tab — only Borg (`127.0.0.1:3200` dashboard + ui-parity) and HyperNexus (`127.0.0.1:7779`) pages plus extension workers. No Muse.ai sweep posted; no tabs touched. Live `127.0.0.1:8000` not running (connection refused), so crawl used TestClient, not a live browser pass.
 
+## Dual-agent QA pass (2026-12-21, live where possible)
+- API live on `127.0.0.1:8000` (holder: pre-existing/another-session python, left untouched): `GET /status` 200 (`0.3.1`, `redis_connected False` — no Redis on this Windows box), `GET /docs` 200, `GET /openapi.json` 200, `POST /generate` without creds 401. Live contract includes `global_music_volume_db` and matches checked-in `openapi.json` — parity **verified** live.
+- Dashboard live on `127.0.0.1:5173` (after `npm install`; 1 critical npm vuln noted): `GET /` 200. Server stopped afterward by PID (mine); its logs removed. No Redis anywhere, so Celery dispatch and queue-worker legs stay **unknown**; no destructive or billing paths exercised.
+- Muse.ai internal-browser sweep + Gemini/ChatGPT critique: **blocked** — no Muse.ai tab in three `:9222` snapshots, and a fresh tab listing was refused by policy, so nothing was posted and no tabs were touched. Consensus leg remains **unknown**; steering stays with Robert per the ladder.
+
 Resume executing recommendations sequentially and autonomously based on the `ROADMAP.md`!
