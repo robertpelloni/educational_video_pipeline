@@ -330,8 +330,9 @@ def test_task_status_endpoint_success():
     fake.failed.return_value = False
     fake.result = {"status": "success", "order_id": "ORD-1"}
 
-    with patch("src.api_router.celery_app.AsyncResult", return_value=fake) as mock_lookup:
-        response = client.get("/tasks/test-task-id-123", headers=auth_headers)
+    with patch("src.api_router._broker_reachable", return_value=True):
+        with patch("src.api_router.celery_app.AsyncResult", return_value=fake) as mock_lookup:
+            response = client.get("/tasks/test-task-id-123", headers=auth_headers)
 
         assert response.status_code == 200
         body = response.json()
@@ -355,8 +356,9 @@ def test_task_status_endpoint_pending():
     fake.failed.return_value = False
     fake.result = None
 
-    with patch("src.api_router.celery_app.AsyncResult", return_value=fake):
-        response = client.get("/tasks/running-task-1", headers=auth_headers)
+    with patch("src.api_router._broker_reachable", return_value=True):
+        with patch("src.api_router.celery_app.AsyncResult", return_value=fake):
+            response = client.get("/tasks/running-task-1", headers=auth_headers)
 
         assert response.status_code == 200
         body = response.json()
@@ -378,8 +380,9 @@ def test_task_status_endpoint_failed():
     fake.failed.return_value = True
     fake.result = ValueError("boom")
 
-    with patch("src.api_router.celery_app.AsyncResult", return_value=fake):
-        response = client.get("/tasks/bad-task-1", headers=auth_headers)
+    with patch("src.api_router._broker_reachable", return_value=True):
+        with patch("src.api_router.celery_app.AsyncResult", return_value=fake):
+            response = client.get("/tasks/bad-task-1", headers=auth_headers)
 
         assert response.status_code == 200
         body = response.json()
@@ -404,6 +407,27 @@ def test_task_status_endpoint_broker_down():
         body = response.json()
         assert body["status"] == "UNKNOWN"
         assert body["ready"] is False
+
+
+@patch.dict(os.environ, {"API_PASSWORD": "local_dev_password"})
+def test_task_status_broker_down_skips_lookup():
+    """Task tracker: unreachable broker returns UNKNOWN without touching Celery.
+
+    Regression: AsyncResult state lookups block the event loop in kombu
+    retries instead of raising, so one poll hung every route behind it.
+    """
+    from src.api_router import limiter
+    limiter.reset()
+
+    with patch("src.api_router._broker_reachable", return_value=False):
+        with patch("src.api_router.celery_app.AsyncResult") as mock_lookup:
+            response = client.get("/tasks/any-task-1", headers=auth_headers)
+
+            assert response.status_code == 200
+            body = response.json()
+            assert body["status"] == "UNKNOWN"
+            assert body["ready"] is False
+            mock_lookup.assert_not_called()
 
 
 @patch.dict(os.environ, {"API_PASSWORD": "local_dev_password"})

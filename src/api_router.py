@@ -353,6 +353,16 @@ async def get_task_status(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="task_id must not be empty",
         )
+    # Fail fast when the broker is down: AsyncResult state lookups block
+    # the event loop in kombu retries instead of raising (observed live:
+    # one poll hung every route behind it). Report UNKNOWN immediately.
+    if not _broker_reachable():
+        return {
+            "status": "UNKNOWN",
+            "ready": False,
+            "task_id": task_clean,
+            "result": {"error": "Queue broker unavailable. Start Redis and retry."},
+        }
     try:
         res = celery_app.AsyncResult(task_clean)
         state = res.state
