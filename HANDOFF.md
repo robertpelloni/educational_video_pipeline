@@ -165,6 +165,7 @@ We have successfully built the foundation for an **Automated Educational Video C
 - Portfolio tiers: Tier 1 core pipeline intact; Tier 2 dashboard/API intact; Tier 3 warm (white-label gap, Dependabot ID 11, dead `App.css` removal deferred to shell-healthy pass).
 - Gap re-**verified** via file search: `frontend/src/App.css` exists on disk with zero imports (P2 dead code); no `data-theme`/tenant mechanism (white-label gap, not built unasked); stubs stay labeled (`STUB_NOT_SIGNAL`, publisher stub IDs, LLM mock fallback).
 - Edge `:9222/json/list` read-only: Muse tab present plus project/other tabs observed; no tab activation, no post (external-send gate + unverifiable thread context); multi-model consensus **unknown**, steering stays with Robert.
-- Full `pytest tests/ -q` running in background; commit+push gated on green per ladder. No deploys/sends, no billing/credential moves, no secrets copied.
+- Full `pytest tests/ -q` **verified** green: **132 passed** (465s; slowapi deprecation warnings only). Committed + pushed as `ef9581b` ("v0.3.1: verify 132 passed, ...") on top of `origin/main` — 15 files, +414/-24. Push confirms Dependabot 1 critical (ID 11) still open.
+- Live backend staging on `:8021` failed (connection refused — uvicorn never bound under `Start-Job`); probe job terminated, no listener left on 8021, no user processes touched. Route matrix rests on TestClient coverage in the green suite, not a live pass. Muse.ai sweep: no post (external-send gate + unverifiable thread context); consensus **unknown**. No deploys/sends, no billing/credential moves, no secrets copied.
 
 Resume executing recommendations sequentially and autonomously based on the `ROADMAP.md`!
