@@ -88,4 +88,11 @@ We have successfully built the foundation for an **Automated Educational Video C
 - Muse.ai leg re-attempted read-only: tab `(2) Chat — Bobbi` (t11) confirmed present via fresh `:9222/json/list`, but repo thread context is unverifiable from tab metadata and the no-touch constraint rules out activation — no post made (external-send gate + unverifiable context), steering stays with Robert.
 - Dependabot triage (reported): 1 critical on default branch (ID 11); deps are unpinned (`requirements.txt`, `frontend/package.json`), so the exact package needs the Dependabot console to identify — no blind bumps made.
 
+## 503-live verification + dashboard crawl (2026-12-21, VERIFIED live)
+- Re-staged backend `:8021` + frontend `:5190` (temp proxy retarget, reverted after — diff confirms only the pre-existing Phase-7 hunk). Both stopped by PID afterward; ports closed; QA browser closed; user tabs t1-t11 never touched.
+- New 503 behavior **verified** live: `POST /generate` -> 503 (~1.1s), `POST /orders` -> 503 (~1.1s), `GET /status` -> 200 immediately after — loop stays responsive (previously all three hung). Server log confirms `503 Service Unavailable` on both dispatches, zero side effects.
+- Dashboard crawl in an isolated local browser: surface renders; `eval` re-confirms the P1 CSS fix (`--text-muted #6b6375`, accent button). Page-error feed is clean for our origin; the single reported error (minified React #418 hydration, `muse.ai` chunks) and the `[muse]` userscript chatter belong to the user's live Muse.ai tab, not this repo — not caused by, and not actionable from, this project.
+- Muse.ai debate: tab present (`(13) Chat — Bobbi`, unread count rising — user actively chatting there), but repo thread context remains unverifiable without activating the tab, which the no-touch constraint forbids; no post made (external-send gate). Draft prompt approach stays available: paste-ready text can be prepared for Robert on request.
+- Triage: P0 none. P1 broker-hang now fixed and verified (this pass). P2: dead `App.css` removal; Dependabot critical still needs console identification.
+
 Resume executing recommendations sequentially and autonomously based on the `ROADMAP.md`!
