@@ -52,4 +52,8 @@ We have successfully built the foundation for an **Automated Educational Video C
 - Dashboard live on `127.0.0.1:5173` (after `npm install`; 1 critical npm vuln noted): `GET /` 200. Server stopped afterward by PID (mine); its logs removed. No Redis anywhere, so Celery dispatch and queue-worker legs stay **unknown**; no destructive or billing paths exercised.
 - Muse.ai internal-browser sweep + Gemini/ChatGPT critique: **blocked** — no Muse.ai tab in three `:9222` snapshots, and a fresh tab listing was refused by policy, so nothing was posted and no tabs were touched. Consensus leg remains **unknown**; steering stays with Robert per the ladder.
 
+## Dashboard styling pass (2026-12-21, VERIFIED: 128 passed)
+- Defect found by static audit: `App.jsx` used 16 dashboard classes with zero CSS rules anywhere (`main.jsx` loads no stylesheet at all) — the unified surface rendered unstyled. Fixed with `frontend/src/dashboard.css` (grid 3fr/2fr collapsing at 1024px, cards, forms, buttons, alerts, modal, dark-mode via shared vars), imported from `App.jsx`.
+- Maintained test `tests/test_dashboard_css.py` (4 tests: file exists, import wired, every used class has a rule, breakpoint present) — green. Full suite: **128 passed**. `npm run build` clean (`built in 3.83s`). No white-label tenant mechanism exists (no `data-theme`/tenant selectors anywhere) — **reported** gap, not built unasked.
+
 Resume executing recommendations sequentially and autonomously based on the `ROADMAP.md`!

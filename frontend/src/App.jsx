@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import './dashboard.css';
 import { useDataFetch } from './hooks/useDataFetch';
 import { InteractivePlayer } from './components/InteractivePlayer';
 
