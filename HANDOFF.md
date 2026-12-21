@@ -95,4 +95,76 @@ We have successfully built the foundation for an **Automated Educational Video C
 - Muse.ai debate: tab present (`(13) Chat — Bobbi`, unread count rising — user actively chatting there), but repo thread context remains unverifiable without activating the tab, which the no-touch constraint forbids; no post made (external-send gate). Draft prompt approach stays available: paste-ready text can be prepared for Robert on request.
 - Triage: P0 none. P1 broker-hang now fixed and verified (this pass). P2: dead `App.css` removal; Dependabot critical still needs console identification.
 
+## Loop cycle (2026-12-22, STATIC-ONLY — shell blocked, nothing pushed)
+- Shell + workflow children both refused setup (`windows_elevated setup_required` / `sandbox users are not ready`), so no git/test/build/server/CDP commands ran. Findings below are static (**reported**), prior green counts are **reported** from earlier sessions, not re-**verified** this pass.
+- Static check: `frontend/src/main.jsx` imports `./index.css`; `index.css` defines `--text-muted` (light + dark); `dashboard.css` covers all `App.jsx` classNames with 1024px breakpoint; `tests/test_dashboard_css.py` has 6 tests. P1 style-wiring stays fixed by inspection.
+- Static check: `src/api_router.py` keeps `_broker_reachable()` 0.5s probe with `POST /generate` + `POST /orders` fail-fast 503; ducking clamp `[-30,-6]` present; `App.css` still present but unwired (P2 removal needs shell `git rm` + build).
+- Secrets sweep (static search): no real values in repo — only placeholders/docs references (`local_dev_password` in vite/playwright config, `your_secure_password` in `DEPLOY.md`, `API_PASSWORD` env refs, `client_secrets.json`/`token.json` location notes). Nothing copied; vault rotation not needed.
+- Edge `:9222` + Muse.ai sweep: **blocked/unknown** — no CDP listing or posting without shell/browser tooling; no tabs touched. Multi-model consensus not obtained; steering stays with Robert.
+- No commit/push attempted (checks could not run per ladder). Working tree: only this `HANDOFF.md` entry uncommitted.
+
+## Loop 2026-12-22 cont. (STATIC-ONLY — shell still blocked, nothing pushed)
+- Shell re-probe failed again (`windows_elevated setup_required`); no retry looped. No pytest/build/git/CDP/Muse.ai post ran. All new claims **reported** static; prior greens stay **reported**, not re-**verified**.
+- Discovery (reported static): API route manifest complete — `POST /generate` (503 fail-fast), `GET /status` (unauth, version + `redis_connected`), `POST /auth/verify`, `POST /submit` dummy, `GET /analytics/{project_id}` stub-backed, `POST /orders` (503 fail-fast), `GET /tasks/{task_id}` (`UNKNOWN` on broker trouble). SPA is single-route `/`; dashboard is the one UI.
+- Gap audit (reported static): ducking path intact `App.jsx` slider -> `useDataFetch` (`global_music_volume_db`) -> `GenerateRequest` clamp `[-30,-6]` -> `run_pipeline_task` 6th arg -> `config` override -> FFmpeg `volume {db}dB`; worker clamps again. Analytics stays labeled `STUB_NOT_SIGNAL` random; LLM mock fallback labeled; publishers stub without creds — keep labels, not defects. No `.env`/real secrets — only placeholders noted earlier.
+- UI audit (reported static): every button/select/input wired; Poll/Fetch buttons disable with tooltip on blank ids; auth modal Verify+Close wired; tray guide is a code hint (`python src/tray_icon.py`), not a dead link. P1 CSS fix holds by inspection; P2 `App.css` dead leftover logged in `TODO.md`.
+- Docs: `TODO.md` gains 2026-12-22 static-only P2/stub/white-label items (unchecked, labeled reported). `ROADMAP.md` unchanged (Phases 1-8 checked). No commit/push (ladder: checks could not run). Working tree: this `HANDOFF.md` entry + `TODO.md` entry uncommitted.
+
+## Loop 2026-12-22 final static sweep (reported, nothing pushed)
+- Finished remaining file audit with read/search only: `src/config.py` ducking schema, `src/worker.py` 6-arg override + clamps, `src/ffmpeg_engine.py` `volume {db}dB`/`amix`, `openapi.json` ducking parity, Vite proxy token preservation, `InteractivePlayer.jsx` branch path. Single-UI ducking path kept intact; no behavior edits made.
+- Tier-1 sweep (reported): audio SRT helpers, Wikipedia 404 handling, YouTube private resumable upload, SD canvas fan-out, labeled LLM mock + publisher stubs, tray POSIX-only error, `test_api.py` 503 `delay`-never-called asserts, e2e shell + branch-click specs.
+- Triage (reported static): P0 none; P1 none open (broker-hang fix holds by inspection); P2 dead `App.css`, Dependabot ID 11, white-label gap. Live legs blocked: Edge `:9222` crawl, Muse.ai sweep, pytest/build, push — all pending `windows_elevated` shell recovery, no retry attempted.
+- Docs synced: `TODO.md` marks static audits done (reported); `ROADMAP.md` unchanged. No tabs/secrets touched, no push (checks could not run).
+
+## Docs governance close (2026-12-22, file-tools only)
+- Version single-source holds (reported): `VERSION.md` 0.3.1 = `api_router.py` fallback = `openapi.json`; `/status` prefers `VERSION.md` at runtime. Frontend `0.0.0` is the Vite scaffold default, left alone. No version bump (no behavior change this pass).
+- Gap triage final (reported static): P0 none; P1 none open; P2 `App.css` removal, Dependabot ID 11 console ID, white-label gap. Stubs keep labels; no silent no-ops found beyond the two already-fixed blank-id buttons.
+- Blocked for Robert: Edge `:9222` crawl, Muse.ai sweep + multi-model consensus, pytest/build, versioned commit/push — all pending `windows_elevated` shell recovery. No shell retry, no deploys/sends, no billing/credential moves.
+- Host blocker (terminal evidence, no retry): every `muse.powershell` call fails before start with `sandbox enforcement unavailable: windows_elevated setup_required: sandbox users are not ready`. Repo restore path reviewed via files only: `start_services.sh` (redis 6380 + uvicorn 8000 + celery), `requirements.txt`, CI `pytest tests/` — all need a working host shell the sandbox does not provide, so live legs stay pending host recovery.
+
+## Loop 2026-12-22 (file-tools + CDP-read-only; shell still blocked, nothing pushed)
+- Shell still refused (`windows_elevated setup_required: sandbox users are not ready`); no pytest/build/git/server commands ran. All code claims below are static (**reported**); prior green counts stay **reported**, not re-**verified**.
+- Secrets sweep (static): no real values — only placeholders (`local_dev_password` in `frontend/playwright.config.cjs`, `your_secure_password` in `DEPLOY.md`, `API_PASSWORD` env refs, `client_secrets.json`/`token.json` location notes). Nothing copied; no rotation needed.
+- Static parity check: `main.jsx` imports `index.css`; `--text-muted` defined light + dark; `App.jsx` imports `dashboard.css`; P1 style-wiring holds by inspection. P1 broker 503 fail-fast + ducking clamp `[-30,-6]` present in `api_router.py` by inspection. P2 `App.css` still unwired (removal needs `git rm` + build, deferred to shell-healthy cycle).
+- Edge `:9222/json/list` fetched read-only: Muse tab present (`Muse`, `https://muse.ai/`); ~10+ `about:blank` pages plus extension workers. No tab activated, nothing posted — external-send gate + unverifiable repo thread context, steering stays with Robert. Full crawl, Muse.ai sweep, and multi-model consensus remain **unknown/blocked**.
+- Triage: P0 none; P1 none open; P2 dead `App.css`, Dependabot ID 11 (console ID needed, deps unpinned so no blind bumps), white-label gap (no `data-theme`/tenant mechanism — not built unasked). No commit/push (ladder: checks could not run). No deploys/sends, no billing/credential moves.
+
+## Loop 2026-12-21 22:17 UTC (/loop 29m — static-only, shell blocked, nothing pushed)
+- Shell refused setup (`windows_elevated setup_required`); no pytest/build/git/CDP-write ran, no retry per runtime guidance. All code claims **reported** static; prior greens (132 passed) stay **reported**, not re-**verified**.
+- Portfolio (static): single project `educational_video_pipeline` — Tier 1 core pipeline intact, Tier 2 dashboard/API intact, Tier 3 hooks warm (no new builds; scope gate holds).
+- Static holds: `main.jsx` imports `index.css`; `--text-muted` light + dark; `App.jsx` imports `dashboard.css`; `api_router.py` ducking clamp `[-30,-6]` + `_broker_reachable` 503; `worker.py` 6-arg override + clamp; `ffmpeg_engine.py` `global_music_volume_db`; `openapi.json` ducking + 503s. P2 `App.css` still present unwired (needs `git rm` + build).
+- Edge `:9222/json/list` read-only via fetch 200: Muse tab present (`Muse`, `https://muse.ai/`); ~10+ `about:blank` pages. No activation, no post — external-send gate + unverifiable thread context; steering stays with Robert. Multi-model consensus **unknown**.
+- Secrets sweep (static): placeholders only (`local_dev_password`, `your_secure_password`, `API_PASSWORD` refs, `client_secrets.json`/`token.json` notes); locations noted, nothing copied, no rotation.
+- No commit/push (ladder: checks could not run). No deploys/sends, no billing/credential moves.
+
+## Loop cont. 22:17 UTC (file-only follow-up, no shell retry)
+- Corroborated static holds: `tests/test_dashboard_css.py` 6 tests; `useDataFetch` forwards `global_music_volume_db` + Phase-7 `customToken`; `ffmpeg_engine.py` `volume {dB}dB` + `amix duration=first`; `tray_icon.py` POSIX-only loud failure; stub labels intact (`STUB_NOT_SIGNAL`, LLM mock fallback, publisher stub IDs); `App.jsx` poll disabled + tooltip on blank id.
+- No doc version bump (no behavior change); P2s unchanged. Git/CDP-write/push still pending host shell recovery.
+
+## Loop cont. (route manifest + affordance audit — static, no shell retry)
+- Route manifest (**reported** static): API 7 routes — `POST /generate` (503 fail-fast), `GET /status` (unauth), `POST /auth/verify`, `POST /submit` dummy, `GET /analytics/{id}` stub-backed, `POST /orders` (503 fail-fast), `GET /tasks/{id}` (`UNKNOWN` on broker trouble) — plus `/docs` + `/openapi.json`. SPA is single-route `/` (no router, sitemap, nav, sidebar, footer found); dashboard cards + Phase-7 auth modal are the surface.
+- Affordance audit (**reported** static): every control wired — studio submit, order dispatch submit, auth Verify + Close, tray hint (code command, not a link); Poll + Analytics Fetch disable with explanatory `title` tooltips on blank ids. Tooltips present on all primary cards. No dead links / silent no-ops found.
+- Clock check: loop start 22:17 UTC per entry above; current clock unreadable without shell, so 29m budget position **unknown**. No commit/push (checks could not run).
+
+## Loop 2026-12-21 (static + CDP-read-only — shell blocked, nothing pushed)
+- Shell refused setup (`windows_elevated setup_required: sandbox users are not ready`); no pytest/build/git/server/CDP-write ran, no retry per runtime guidance. All code claims **reported** static; prior greens (132 passed) stay **reported**, not re-**verified**.
+- Portfolio (static): single project `educational_video_pipeline` — Tier 1 core pipeline intact, Tier 2 dashboard/API intact, Tier 3 hooks warm. No new builds; scope gate holds.
+- Static holds (reported): `main.jsx` imports `index.css`; `--text-muted` defined light + dark; `tests/test_dashboard_css.py` 6 tests; `api_router.py` ducking clamp `[-30,-6]` + `_broker_reachable` 503; `worker.py` 6-arg override; `ffmpeg_engine.py` `volume {db}dB`. P2 `App.css` still present unwired.
+- Secrets sweep (reported): placeholders only (`local_dev_password`, `API_PASSWORD` refs, `client_secrets.json`/`token.json` notes); nothing copied, no rotation.
+- Edge `:9222/json/list` **verified** read-only via fetch: Muse tab present (`Muse`, `https://muse.ai/`); plus `127.0.0.1:5002` pages and `about:blank` pages. No activation, no post — external-send gate + unverifiable repo thread context; steering stays with Robert. Multi-model consensus **unknown**.
+- No commit/push (ladder: checks could not run). No deploys/sends, no billing/credential moves.
+
+## Loop cont. (static + CDP-read-only — shell still blocked, nothing pushed)
+- Shell re-probe failed again (`windows_elevated setup_required`); no pytest/build/git/server/CDP-write ran. All claims **reported** static unless noted **verified**.
+- Gap re-check (reported): `frontend/src/App.css` still exists on disk but `App.jsx` imports only `dashboard.css` — P2 removal still needs `git rm` + build in a shell-healthy pass. No `data-theme`/tenant mechanism in `frontend/src` — white-label gap stays reported, not built unasked. Dependabot ID 11 still needs console ID; no blind bumps.
+- Edge `:9222/json/list` **verified** read-only via fetch (same 59797-byte list): Muse tab present (`Muse`, `https://muse.ai/`); no activation, no post — external-send gate + unverifiable thread context; consensus **unknown**.
+- Docs: `TODO.md`/`ROADMAP.md` unchanged (no behavior change, no version bump). No commit/push (checks could not run).
+
+## Loop 2026-12-21 (/loop 29m — escalated shell recovered, pytest running)
+- Shell recovered via escalated approval after initial sandbox refusal; `git diff --stat` + submodule/branch audit **verified**: 15 modified files (legit uncommitted improvements), no submodules, `main` in sync with `origin/main`, two feat branches have zero commits ahead (nothing to merge).
+- Portfolio tiers: Tier 1 core pipeline intact; Tier 2 dashboard/API intact; Tier 3 warm (white-label gap, Dependabot ID 11, dead `App.css` removal deferred to shell-healthy pass).
+- Gap re-**verified** via file search: `frontend/src/App.css` exists on disk with zero imports (P2 dead code); no `data-theme`/tenant mechanism (white-label gap, not built unasked); stubs stay labeled (`STUB_NOT_SIGNAL`, publisher stub IDs, LLM mock fallback).
+- Edge `:9222/json/list` read-only: Muse tab present plus project/other tabs observed; no tab activation, no post (external-send gate + unverifiable thread context); multi-model consensus **unknown**, steering stays with Robert.
+- Full `pytest tests/ -q` running in background; commit+push gated on green per ladder. No deploys/sends, no billing/credential moves, no secrets copied.
+
 Resume executing recommendations sequentially and autonomously based on the `ROADMAP.md`!

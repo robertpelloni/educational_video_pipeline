@@ -16,10 +16,13 @@ export default defineConfig(({ mode }) => {
           changeOrigin: true,
           rewrite: (path) => path.replace(/^\/api/, ''),
           configure: (proxy, _options) => {
-            proxy.on('proxyReq', (proxyReq, _req, _res) => {
-              // Inject Basic Auth headers for local dev environment
-              const authStr = Buffer.from(`${proxyAuthUsername}:${proxyAuthPassword}`).toString('base64');
-              proxyReq.setHeader('Authorization', `Basic ${authStr}`);
+            proxy.on('proxyReq', (proxyReq, req, _res) => {
+              // Inject Basic Auth headers for local dev environment,
+              // but preserve an explicit Phase-7 handshake token when present.
+              if (!req.headers || !req.headers.authorization) {
+                const authStr = Buffer.from(`${proxyAuthUsername}:${proxyAuthPassword}`).toString('base64');
+                proxyReq.setHeader('Authorization', `Basic ${authStr}`);
+              }
             });
           }
         },

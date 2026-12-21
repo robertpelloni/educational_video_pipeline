@@ -17,6 +17,7 @@ spec:
       containers:
       - name: redis
         image: redis:7-alpine
+        imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 6379
 ---
@@ -25,6 +26,7 @@ kind: Service
 metadata:
   name: redis
 spec:
+  type: ClusterIP
   ports:
   - port: 6379
     targetPort: 6379

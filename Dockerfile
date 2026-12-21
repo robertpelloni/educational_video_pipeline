@@ -9,7 +9,8 @@ ENV PYTHONPATH=/app
 # Set the working directory
 WORKDIR /app
 
-# Install system dependencies, notably ffmpeg which is required by moviepy
+# Install system dependencies, notably ffmpeg which is required by the
+# ffmpeg rendering engine (src/ffmpeg_engine.py; moviepy is retired)
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ffmpeg \
     && rm -rf /var/lib/apt/lists/*

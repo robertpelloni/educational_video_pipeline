@@ -103,3 +103,49 @@ def test_worker_style_preset_propagation(
         analytics_feedback=None,
         style_preset="microscopic_render",
     )
+
+
+@patch("src.worker.fetch_platform_analytics", return_value={"feedback_summary": None})
+@patch(
+    "src.worker.fetch_wikipedia_summary",
+    return_value="Photosynthesis converts light to energy.",
+)
+@patch("src.worker.generate_script_from_text")
+@patch("src.worker.generate_all_voiceovers")
+@patch("src.worker.compile_video")
+@patch("src.worker.os.path.exists", return_value=True)
+def test_worker_canvas_format_override(
+    mock_exists,
+    mock_compile,
+    mock_voiceovers,
+    mock_gen_script,
+    mock_wiki,
+    mock_analytics,
+):
+    """Explicit canvas_format selection replaces the LLM config value."""
+    mock_gen_script.return_value = {
+        "project_id": "biology_101",
+        "canvas_format": ["landscape"],
+        "background_music": "assets/music/default_background.mp3",
+        "global_music_volume_db": -18.0,
+        "scenes": [],
+        "youtube_metadata": {
+            "title": "Title",
+            "description": "Desc",
+            "tags": [],
+            "category_id": "27",
+        },
+    }
+
+    result = run_pipeline_task(
+        "Biology 101",
+        skip_upload=True,
+        style_preset="microscopic_render",
+        canvas_format=["portrait"],
+        platforms=["tiktok"],
+    )
+
+    assert result["status"] == "success"
+    assert result["videos"] == ["assets/exports/biology_101_portrait.mp4"]
+    mock_compile.assert_called_once()
+    assert mock_compile.call_args.kwargs["canvas_format"] == "portrait"

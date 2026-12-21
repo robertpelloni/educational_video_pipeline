@@ -90,7 +90,7 @@ def get_service_health():
         with urllib.request.urlopen(req, timeout=2) as response:
             if response.status == 200:
                 data = json.loads(response.read().decode("utf-8"))
-                return f"Online (API v{data.get('api_version', '0.4.0')}, Redis: {data.get('redis_connected', False)})"
+                return f"Online (API v{data.get('api_version', '0.3.1')}, Redis: {data.get('redis_connected', False)})"
     except Exception as e:
         return f"Offline / Unreachable: {e}"
     return "Unknown"

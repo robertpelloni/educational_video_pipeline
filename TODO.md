@@ -27,3 +27,11 @@
 - [x] **Single unified surface**: removed duplicate top quick-form; dashboard studio card is the one UI (result/error states live in-card).
 - [x] Initialize `IDEAS.md` for aggressive pivots and feature expansion tracking.
 - [x] Initialize `MEMORY.md` for ongoing internal architectural observations.
+
+### Loop 2026-12-22 (STATIC-ONLY — reported, not live-verified; shell blocked)
+- [x] Static audit (reported): `src/config.py` schema requires `global_music_volume_db`; `src/worker.py` 6-arg task preserves ducking clamp; `src/ffmpeg_engine.py` applies `volume {db}dB` + `amix duration=first`; `openapi.json` carries ducking field; Vite proxy preserves Phase-7 token; `InteractivePlayer.jsx` branch-click path intact.
+- [x] Tier-1 static sweep (reported): `src/audio_engine.py` SRT helpers intact; `src/ingestion_engine.py` Wikipedia extract + 404 handling; `src/youtube_publisher.py` private-by-default resumable upload; `src/image_engine.py` canvas-size fan-out; `src/llm_engine.py` labeled mock fallback; `src/tray_icon.py` POSIX-only Quit-All with explicit error; publishers return labeled stub IDs; `tests/test_api.py` 503 fail-fast asserts `delay` never called; `frontend/e2e.spec.cjs` shell + branch-click coverage.
+- [ ] P2 dead code: remove unwired `frontend/src/App.css` via `git rm` + frontend build check (reported static: imported nowhere).
+- [ ] Dependabot critical ID 11: identify exact package in console; deps unpinned so no blind bumps (reported).
+- [ ] Keep stub labels: analytics `STUB_NOT_SIGNAL` random metrics, publisher stub IDs without creds, LLM mock fallback without `OPENAI_API_KEY` (reported static).
+- [ ] White-label tenants: no `data-theme`/tenant mechanism exists — reported gap, not built unasked.

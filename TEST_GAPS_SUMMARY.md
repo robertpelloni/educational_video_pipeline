@@ -25,9 +25,10 @@ While the core functionality of the educational video pipeline is heavily tested
 These gaps should be flagged with a `priority: medium` label in the project's issue tracker for the next sprint iteration.
 
 ## 5. OpenAPI Specification Mismatch vs Live Application
-- **Gap:** The `openapi.json` generated from the FastAPI application does not document the `HTTP 400 Bad Request` or `HTTP 401 Unauthorized` responses that the API endpoint actually returns under validation and authentication failures. It only surfaces `HTTP 200 OK` and `HTTP 422 Validation Error`.
+- ~~**Gap:** The `openapi.json` generated from the FastAPI application does not document the `HTTP 400 Bad Request` or `HTTP 401 Unauthorized` responses that the API endpoint actually returns under validation and authentication failures. It only surfaces `HTTP 200 OK` and `HTTP 422 Validation Error`.~~ (Resolved — `src/api_router.py` documents 400/401/429 on `/generate` and `/submit`, and the checked-in `openapi.json` carries them.)
 - **Risk:** Clients relying strictly on the OpenAPI schema for SDK generation or integrations will lack proper error-handling awareness for authentication limits and bad payload types.
-- **Action Required:** Update the FastAPI `@app.post("/generate", responses={...})` decorator to explicitly document `400` and `401` status codes.
+- ~~**Action Required:** Update the FastAPI `@app.post("/generate", responses={...})` decorator to explicitly document `400` and `401` status codes.~~ (Resolved)
+- **Follow-up (Resolved by hand-edit 2026-12-13, generator-verification pending):** the checked-in `openapi.json` now carries `GET /status`, `POST /auth/verify`, and the `GenerateRequest` `style_preset`/`canvas_format`/`platforms` fields, matching `src/api_router.py`. Regenerate from the live app once a healthy shell exists to confirm generator parity.
 
 ## 6. Input Parser Boundary Tests
 - ~~**Gap:** The CLI parser (`main.py`) does not explicitly test boundary conditions for malformed input topics.~~ (Resolved)

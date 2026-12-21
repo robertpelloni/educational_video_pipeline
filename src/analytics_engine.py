@@ -4,9 +4,13 @@ import random
 logger = logging.getLogger(__name__)
 
 
+STUB_NOT_SIGNAL = True
+
+
 def fetch_platform_analytics(project_id: str):
     """
-    Simulates fetching performance analytics across different platforms for a given project.
+    STUB (not signal): returns RANDOM simulated metrics for local/dev use only.
+    Do not treat the output as real performance data or production feedback.
     In a real implementation, this would query YouTube Analytics API, TikTok Graph API, etc.
 
     Args:

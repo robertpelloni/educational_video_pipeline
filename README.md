@@ -1,10 +1,10 @@
 # educational_video_pipeline
 
-An automated pipeline (v0.3.0) that turns public-domain / Creative Commons knowledge into AI-generated educational videos and publishes them to YouTube, TikTok, Instagram, and X. The intended flow: ingest a topic, script it with an LLM, generate voiceover and images, assemble the video with FFmpeg, and upload.
+An automated pipeline (v0.3.1) that turns public-domain / Creative Commons knowledge into AI-generated educational videos and publishes them to YouTube, TikTok, Instagram, and X. The intended flow: ingest a topic, script it with an LLM, generate voiceover and images, assemble the video with FFmpeg, and upload.
 
 ## Status
 
-**Active, early-stage.** Last significant activity: **2026-11-12** — merge of a unified-dashboard/tray-manager feature branch (Protocol #281). Nov 9–11 work focused on visual prompt synthesis (camera motion, depth of field, subject-consistency tags), subtitle calibration, and reading-level adaptation.
+**Active, early-stage.** Last significant activity: **2026-11-12** — merge of a unified-dashboard/tray-manager feature branch (Protocol #281). Nov 9–11 work focused on visual prompt synthesis (camera motion, depth of field, subject-consistency tags), subtitle calibration, and reading-level adaptation. Dec 2026 steady-state maintenance (file-level, execution-UNVERIFIED): added `GET /status`, `POST /auth/verify`, `GET /analytics/{project_id}`, `POST /orders`, `GET /tasks/{task_id}` + dashboard polling, 5-arg generate dispatch with canvas/platforms overrides, `useDataFetch` style/format/platforms + customToken header, vite proxy `Authorization` guard, scoped `stop_services.sh` redis pkill to port 6380, `start_services.sh` broker-export ordering, `k8s/redis-deployment.yaml`, strengthened e2e suite, `openapi.json`/`postman_collection.json` parity + version alignment to v0.3.1.
 
 No released videos, no deployment record, and no evidence in the repo that the full pipeline has run end-to-end to a published upload. Treat it as a working prototype, not a proven factory.
 
