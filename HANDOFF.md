@@ -169,3 +169,82 @@ We have successfully built the foundation for an **Automated Educational Video C
 - Live backend staging on `:8021` failed (connection refused — uvicorn never bound under `Start-Job`); probe job terminated, no listener left on 8021, no user processes touched. Route matrix rests on TestClient coverage in the green suite, not a live pass. Muse.ai sweep: no post (external-send gate + unverifiable thread context); consensus **unknown**. No deploys/sends, no billing/credential moves, no secrets copied.
 
 Resume executing recommendations sequentially and autonomously based on the `ROADMAP.md`!
+
+## Loop 2026-12-21 (/loop 29m — file-tools + CDP-read-only, shell blocked, nothing pushed)
+- Shell blocked (`windows_elevated setup_required`); no pytest/build/git/server/CDP-write ran, no retry. All code claims **reported** static unless marked **verified**.
+- Edge `:9222/json/list` **verified** read-only via fetch (200, ~59KB): `Muse` tab (`https://muse.ai/`) present plus `127.0.0.1:5002`, `about:blank`, extension workers. No activation, no post — external-send gate + unverifiable thread context; multi-model consensus **unknown**, steering stays with Robert.
+- Static holds (**reported**): `main.jsx` imports `index.css`; `--text-muted` light + dark; `dashboard.css` covers `App.jsx`; 6 CSS tests; `api_router.py` ducking clamp `[-30,-6]` + `_broker_reachable` 503; `worker.py` 6-arg clamp; `ffmpeg_engine.py` `volume {db}dB`. `App.css` exists unwired (P2); no `data-theme`/tenant mechanism (white-label gap, not built).
+- Secrets sweep (**reported**): placeholders only (`local_dev_password`, `your_secure_password`, `API_PASSWORD` refs, `client_secrets.json`/`token.json` notes); nothing copied, no rotation.
+- Triage: P0 none; P1 none open; P2 dead `App.css`, Dependabot ID 11 (console ID needed), white-label gap. No commit/push (ladder: checks could not run). No deploys/sends, no billing/credential moves.
+
+## Loop cont. 2026-12-21 — shell re-probe still blocked, live legs pending
+- `muse.powershell` re-probe failed again (`windows_elevated setup_required`); `agent-browser` needs Bash so full-route CDP crawl with telemetry, pytest/build, git fetch/push, and server staging could not run. Static audit preserved.
+- Route manifest re-corroborated static: 7 `@app` decorators in `src/api_router.py`; `openapi.json` carries `global_music_volume_db` + 503s; `src/worker.py` 6-arg clamp holds.
+- Live probes **verified** refused: `127.0.0.1:8000/status` and `127.0.0.1:5173/` both connection-refused, so no listening backend/frontend to crawl. Muse.ai sweep stays blocked (no activation/post; external-send gate). No commit/push (ladder).
+
+## Loop cont. — file-tools + read-only CDP re-verify (shell-blocked, nothing pushed)
+- **Verified** read-only: Edge `:9222/json/list` 200 (~59KB cache hit); 7 `@app` routes in `src/api_router.py`; ducking path `GenerateRequest.global_music_volume_db` -> `run_pipeline_task` 6th arg -> `config` clamp `[-30,-6]` present in `api_router.py` + `worker.py`; FFmpeg `volume {db}dB` present; analytics stays labeled `STUB_NOT_SIGNAL`.
+- **Reported** static (no execution): dashboard CSS/test holds, `openapi.json` parity, placeholder-only secrets, P2 `App.css` unwired + white-label gap + Dependabot ID 11.
+- Triage: P0 none; P1 none open; P2 dead `App.css`, Dependabot ID 11, white-label gap. Shell-dependent pytest/build/server-crawl/git-push held for shell-healthy pass. No deploys/sends, no billing/credential moves.
+
+## Loop 29m budget pass — file-tools + read-only Edge re-verify (no push)
+- Clock: shell broken so loop-start 29m budget position **unknown**; no shell probe attempted this pass, no shell-dependent git/pytest/server-crawl ran.
+- **Verified** (file-search + read-only fetch): 7 `@app` routes; ducking chain `App.jsx duckingDb` -> `useDataFetch global_music_volume_db` -> `GenerateRequest` + clamp -> `worker.py` 6-arg clamp `[-30,-6]` -> `config.py` schema -> `ffmpeg_engine.py target_db` -> `openapi.json`; CSS parity `App.jsx dashboard.css` + `main.jsx index.css` + `--text-muted` light/dark + `dashboard-grid` 1024px; secrets placeholders only; Edge `:9222/json/list` 200 ~59KB cache hit.
+- **Reported** (not executed): test-green counts, live route behavior, Muse.ai sweep + multi-model critique.
+- Triage: P0 none; P1 none open; P2 dead `App.css`, Dependabot ID 11, white-label gap. No commit/push (ladder: checks could not run).
+
+## Loop pass — Tier-1/2 gaps synced via file tools (no push)
+- Clock: no shell clock available so 29m budget position **unknown**; shell-dependent pytest/live CDP/Muse sweep/git push held, blocker recorded once without retry.
+- Gaps synced (**verified** static, no behavior edits): `ROADMAP.md` Phase 8 stays checked; `TODO.md` P2s stay correctly open; `App.jsx`/`main.jsx` import nothing from `App.css` (dead-code confirmed); `openapi.json` keeps ducking + 503s.
+- Dead-code prep (shell-healthy only, not run): `git rm frontend/src/App.css` + frontend build check + full pytest before versioned push.
+- Triage: P0 none; P1 none open; P2 dead `App.css`, Dependabot ID 11, white-label gap.
+
+## Loop pass — routes + ducking re-verified read-only (no push)
+- **Verified**: 7 `@app` routes; ducking field + clamp in `api_router.py`, 6-arg clamp in `worker.py`, schema key in `config.py`; Edge `:9222/list` 200 ~59KB cache hit, no tab touched.
+- **Reported**: pytest/build, live crawl with telemetry, Muse.ai sweep + critique, push outcome.
+- Triage: P0 none; P1 none open; P2 dead `App.css`, Dependabot ID 11, white-label gap. Shell legs held until healthy; nothing manufactured.
+
+## Parity QA re-verify — file-tools + read-only Edge (shell held, no push)
+- **Verified**: 7 routes; ducking chain `api_router` -> `worker` -> `config` -> `ffmpeg` -> `openapi`; CSS imports + `--text-muted` light/dark; secrets placeholders only (`local_dev_password`, `your_secure_password`); Edge `:9222/list` 200 fresh fetch (miss, ~59KB), no activation/post.
+- **Reported**: pytest/build, staged crawl, Muse.ai sweep, push.
+- Triage: P0 none; P1 none open; P2 dead `App.css`, Dependabot ID 11, white-label gap. Blocker for Robert: `windows_elevated setup_required` stops all shell legs; no retry without recovery.
+
+## Loop 2026-12-21 /loop 29m — static + CDP-read-only (shell blocked, nothing pushed)
+- Shell `muse.powershell` refused setup (`windows_elevated setup_required`); no git/test/build/server/CDP-write ran, no retry. All code claims **reported** static except CDP fetch marked **verified**.
+- Portfolio (static): single project `educational_video_pipeline` — Tier 1 core pipeline, Tier 2 dashboard/API, Tier 3 warm; scope gate holds, no new builds.
+- Static holds (reported): `App.jsx` duckingDb -> `useDataFetch global_music_volume_db` -> `GenerateRequest` clamp `[-30,-6]` -> `worker.py` 6-arg override; `main.jsx` imports `index.css`; `--text-muted` light + dark; 6 CSS tests; `_broker_reachable` 503 in `api_router.py`; `STUB_NOT_SIGNAL` stays labeled; placeholders-only secrets.
+- Edge `:9222/json/list` **verified** read-only via fetch (200, ~58KB): `Muse` tab (`https://muse.ai/`) present plus `127.0.0.1:5002`, `about:blank`, extension pages. No activation, no post — external-send gate + unverifiable repo thread context; consensus **unknown**, steering stays with Robert.
+- Triage: P0 none; P1 none open; P2 dead `App.css`, Dependabot ID 11 (console ID needed), white-label gap (not built unasked). No commit/push (ladder: checks could not run). No deploys/sends, no billing/credential moves.
+
+## Loop 2026-12-21 /loop 29m — file-tools + CDP-read-only (shell blocked, nothing pushed)
+- Shell `muse.powershell` refused setup (`sandbox enforcement unavailable: windows_elevated setup_required`); no git/test/build/server/CDP-write ran, no retry per runtime guidance. File reads + `muse.search` + `muse.web_fetch` worked.
+- **Verified** this pass: `src/api_router.py` keeps `_broker_reachable` 0.5s probe + ducking clamp `[-30,-6]`; `src/worker.py` 6-arg `run_pipeline_task` with ducking override; `frontend/src/main.jsx` imports `./index.css`; `frontend/src/index.css` defines `--text-muted` light + dark; Edge `:9222/json/list` 200 via fetch — `Muse` tab (`https://muse.ai/`) present plus `127.0.0.1:5002` and `about:blank` pages. No tab activated, nothing posted — external-send gate + unverifiable repo thread context.
+- **Reported** (static, not executed): pytest/build, live route crawl with telemetry, Muse.ai sweep + Gemini/ChatGPT consensus, git push outcome. Prior greens (132 passed) stay reported, not re-verified.
+- Secrets: placeholders only per prior sweeps; nothing copied. Triage: P0 none; P1 none open; P2 dead `App.css`, Dependabot ID 11, white-label gap. No commit/push (ladder: checks could not run + git rule needs explicit ask). No deploys/sends, no billing/credential moves.
+
+## Loop 2026-12-21 /loop 29m — file-tools + CDP-read-only (shell blocked, nothing pushed)
+
+- Shell refused before start, so no git/test/build/server/CDP-write ran and I did not retry. File reads plus search and fetch worked.
+- Verified this pass: `VERSION.md` 0.3.1; `main.jsx` imports `./index.css`; `--text-muted` is defined light and dark; `api_router.py` keeps the broker probe and ducking clamp; `App.css` exists but nothing references it; Edge `:9222/json/list` returned 200 with the Muse tab present. I touched no tabs and posted nothing.
+- Reported, not executed: full route behavior, pytest/build, Muse.ai sweep and multi-model consensus, and push outcome. Prior green counts stay reported.
+- Secrets are placeholders only, so nothing was copied and no rotation is needed. Triage is P0 none, P1 none open, and the same three P2s. No commit or push, deploy, send, billing, or credential move.
+
+## Exhaustive QA pass — file-search + read-only Edge (shell blocked, nothing pushed)
+- Route manifest rebuilt from code (**verified** static): API 7 routes — `POST /generate` (503 fail-fast), `GET /status` (unauth), `POST /auth/verify`, `POST /submit` dummy, `GET /analytics/{project_id}` stub-backed, `POST /orders` (503 fail-fast), `GET /tasks/{task_id}` (`UNKNOWN` on broker trouble) — plus `/docs` + `/openapi.json` (ducking field + 503s present). SPA is single-route `/`: studio form (topic/style/canvas/platforms/ducking slider `[-30,-6]`/dry-run/submit), branch player, task tracker, analytics, order simulator, tray guide, Phase-7 auth modal. No router/sitemap/nav/sidebar found.
+- Ducking chain **verified** static: `App.jsx duckingDb` -> `useDataFetch global_music_volume_db` -> `GenerateRequest` clamp `[-30,-6]` -> `worker.py` 6-arg clamp -> `config.py` schema key -> `ffmpeg_engine.py target_db` (`volume {db}dB` + `amix duration=first` + `xfade`/`acrossfade`) -> `openapi.json GenerateRequest`. Vite proxy preserves explicit Phase-7 token; e2e covers shell render + branch click Scene 1->2.
+- Reachable surfaces read-only: Edge `:9222/json/list` **verified** 200 (cache hit, ~58KB) — Muse tab + `127.0.0.1:5002` + `about:blank` pages, no activation/post. `127.0.0.1:8000/status` **verified** refused (no listener), so no live crawl. Muse.ai sweep + Gemini/ChatGPT consensus **unknown/blocked** (external-send gate + unverifiable thread context).
+- Affordance audit (**verified** static): Poll button disables + tooltip on blank task id; Fetch disables + tooltip on blank project id; Verify + Close wired; order submit + studio submit wired; tray hint is a code command, not a link. No dead links or silent no-ops found.
+- Gaps reconciled: `TODO.md` P2s already open (dead `App.css` unwired — zero content references found, `git rm` + build still needs shell; Dependabot ID 11 console ID; stub labels `STUB_NOT_SIGNAL`/stub IDs/mock fallback kept; no `data-theme`/tenant mechanism — not built unasked). `ROADMAP.md` Phase 8 stays checked. No doc bump (no behavior change).
+- Triage: P0 none; P1 none open; P2 dead `App.css`, Dependabot ID 11, white-label gap. No commit/push (checks could not run). No deploys/sends, no billing/credential moves.
+
+## Loop 2026-12-21 /loop 29m — file-tools + CDP-read-only (shell blocked, nothing pushed)
+- Shell `muse.powershell` refused setup (`windows_elevated setup_required`); no git/test/build/server/CDP-write ran, no retry per runtime guidance. File reads + `muse.search` + `muse.web_fetch` worked.
+- **Verified** this pass: `VERSION.md` 0.3.1; `main.jsx` imports `./index.css`; `index.css` defines `--text-muted` light + dark; `App.jsx` imports `dashboard.css` not `App.css`; `App.css` exists dead (Vite leftover); `useDataFetch` forwards `global_music_volume_db`; `api_router.py` ducking clamp `[-30,-6]` + `_broker_reachable` 503 probe; `worker.py` 6-arg task; `tests/test_dashboard_css.py` 6 tests; secrets placeholders only (`local_dev_password`, `API_PASSWORD` refs); Edge `:9222/json/list` 200 via fetch — `Muse` tab (`https://muse.ai/`) present, no activation/post (external-send gate + unverifiable repo thread context).
+- **Reported** (static, not executed): pytest/build, live route crawl with telemetry, Muse.ai sweep + Gemini/ChatGPT consensus, push outcome. Prior 132-passed stays reported, not re-verified.
+- Triage: P0 none; P1 none open; P2 dead `App.css` (`git rm` + build needs shell), Dependabot ID 11 (console ID needed), white-label gap (no `data-theme`, not built unasked). No commit/push (ladder: checks could not run). No deploys/sends, no billing/credential moves.
+
+## Loop 2026-12-21 /loop 29m — P2 App.css removal (escalated shell; full suite pending)
+- Shell recovered via escalated approval: `git rm frontend/src/App.css` done (3075-byte Vite leftover, zero imports verified); `pytest tests/test_dashboard_css.py -q` 6 passed; `vite build` green (19 modules, `built in 32.20s`). Full `pytest tests/ -q` running in background; terminal result pending delivery.
+- Git: `main` in sync with `origin/main`; no submodules; working tree has staged `App.css` deletion plus prior `HANDOFF.md`/`TODO.md` edits and pre-existing untracked fleet/report files (left in place, named in report).
+- Edge `:9222/json/list` verified 200: `Muse` tab (`https://muse.ai/`) present plus project/other pages; no tab touched. Muse.ai sweep: no post (external-send gate + unverifiable repo thread context); multi-model consensus unknown, steering stays with Robert. Secrets placeholders only; nothing copied.
+- Triage: P0 none; P1 none open; P2 App.css fixed this pass (pending full-suite green + push), Dependabot ID 11, white-label gap. No commit/push yet (ladder: full checks pending). No deploys/sends, no billing/credential moves.
