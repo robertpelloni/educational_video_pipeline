@@ -248,3 +248,9 @@ Resume executing recommendations sequentially and autonomously based on the `ROA
 - Git: `main` in sync with `origin/main`; no submodules; working tree has staged `App.css` deletion plus prior `HANDOFF.md`/`TODO.md` edits and pre-existing untracked fleet/report files (left in place, named in report).
 - Edge `:9222/json/list` verified 200: `Muse` tab (`https://muse.ai/`) present plus project/other pages; no tab touched. Muse.ai sweep: no post (external-send gate + unverifiable repo thread context); multi-model consensus unknown, steering stays with Robert. Secrets placeholders only; nothing copied.
 - Triage: P0 none; P1 none open; P2 App.css fixed this pass (pending full-suite green + push), Dependabot ID 11, white-label gap. No commit/push yet (ladder: full checks pending). No deploys/sends, no billing/credential moves.
+
+## Loop close-out — P2 App.css removal shipped (verified, pushed 6c91cf2)
+- Full suite terminal: **132 passed** (751.88s, 6 slowapi deprecation warnings only). Committed + pushed as `6c91cf2` ("v0.3.1: remove dead frontend/src/App.css (P2, 132 passed)") on top of `origin/main`; remote confirms Dependabot 1 critical (ID 11) still open.
+- Focused legs verified this pass: `git rm frontend/src/App.css` (zero imports), `tests/test_dashboard_css.py` 6 passed, `vite build` green (19 modules, 32.2s). `TODO.md` P2 checked; `VERSION.md` stays 0.3.1 (no behavior change).
+- Edge `:9222/json/list` verified 200 fresh (miss, ~58KB): `Muse` tab (`https://muse.ai/`) present; no activation, no post (external-send gate). Live `:8000/status` + `:5173/` both verified refused, so no live crawl; service staging deferred to avoid contending with the suite. Untracked fleet/report files left in place.
+- Triage: P0 none; P1 none open; P2 Dependabot ID 11 (console ID needed), white-label gap (no `data-theme`, not built unasked). No deploys/sends, no billing/credential moves, no secrets copied.
