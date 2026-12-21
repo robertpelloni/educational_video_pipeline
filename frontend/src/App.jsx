@@ -346,6 +346,8 @@ function App() {
               className="quick-action-btn"
               style={{ width: '100%', justifyContent: 'center', marginBottom: '12px' }}
               onClick={() => setPollingActive(!pollingActive)}
+              disabled={!pollingActive && activeTaskId.trim() === ''}
+              title={!pollingActive && activeTaskId.trim() === '' ? 'Enter a Celery task UUID first' : undefined}
             >
               {pollingActive ? '⏸ Pause Polling' : '🔄 Poll Task Status'}
             </button>
@@ -386,7 +388,8 @@ function App() {
               className="quick-action-btn"
               style={{ width: '100%', justifyContent: 'center', marginBottom: '12px' }}
               onClick={handleFetchAnalytics}
-              disabled={analyticsLoading}
+              disabled={analyticsLoading || analyticsProject.trim() === ''}
+              title={analyticsProject.trim() === '' ? 'Enter a project identifier first' : undefined}
             >
               {analyticsLoading ? 'Querying...' : '📊 Fetch Performance Metrics'}
             </button>

@@ -2,6 +2,10 @@
    Single breakpoint at 1024px; dark mode follows prefers-color-scheme
    via the shared CSS variables. */
 
+:root {
+  --bg-card: #fff;
+}
+
 .dashboard-grid {
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
