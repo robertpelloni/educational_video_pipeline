@@ -77,6 +77,7 @@ def run_pipeline_task(
     canvas_format=None,
     platforms=None,
     global_music_volume_db=None,
+    transition_duration=None,
 ):
     """
     Executes the end-to-end video pipeline as a distributed Celery task.
@@ -124,14 +125,29 @@ def run_pipeline_task(
             ducking = None
         if ducking is not None:
             config["global_music_volume_db"] = max(-30.0, min(-6.0, ducking))
+    if transition_duration is not None:
+        try:
+            td = float(transition_duration)
+        except (TypeError, ValueError):
+            td = None
+        if td is not None:
+            config["transition_duration"] = max(0.0, min(2.0, td))
 
     # 1c. Image Generation
     logger.info("Generating visual assets...")
+    fmt_cfg = config.get("canvas_format", ["landscape"])
+    if isinstance(fmt_cfg, str):
+        fmt_cfg = [fmt_cfg]
+    primary_fmt = (
+        "landscape" if "landscape" in fmt_cfg else (fmt_cfg[0] if fmt_cfg else "landscape")
+    )
     for scene in config.get("scenes", []):
         image_path = scene.get("image_path")
         if image_path and not os.path.exists(image_path):
             composite_prompt = compose_scene_visual_prompt(
-                scene, config.get("visual_style_anchor")
+                scene,
+                config.get("visual_style_anchor"),
+                canvas_format=primary_fmt,
             )
             negative_prompt = scene.get("negative_prompt") or config.get(
                 "negative_prompt"
@@ -141,6 +157,7 @@ def run_pipeline_task(
                 image_path,
                 negative_prompt=negative_prompt,
                 style_anchor=None,
+                canvas_format=primary_fmt,
             )
 
     # 2: Generate TTS audio clips

@@ -78,13 +78,25 @@ def main():
             )
             jsonschema.validate(instance=config, schema=SCHEMA)
 
-            # 1d. Image Generation
+            # 1d. Image Generation (canvas-aware: match the primary render target
+            # instead of the portrait-default, so landscape outputs scale down
+            # instead of upscaling a portrait base in the FFmpeg scale/crop).
             logger.info("Generating visual assets...")
+            fmt_cfg = config.get("canvas_format", ["landscape"])
+            if isinstance(fmt_cfg, str):
+                fmt_cfg = [fmt_cfg]
+            primary_fmt = (
+                "landscape"
+                if "landscape" in fmt_cfg
+                else (fmt_cfg[0] if fmt_cfg else "landscape")
+            )
             for scene in config.get("scenes", []):
                 image_path = scene.get("image_path")
                 if image_path and not os.path.exists(image_path):
                     composite_prompt = compose_scene_visual_prompt(
-                        scene, config.get("visual_style_anchor")
+                        scene,
+                        config.get("visual_style_anchor"),
+                        canvas_format=primary_fmt,
                     )
                     negative_prompt = scene.get("negative_prompt") or config.get(
                         "negative_prompt"
@@ -94,6 +106,7 @@ def main():
                         image_path,
                         negative_prompt=negative_prompt,
                         style_anchor=None,
+                        canvas_format=primary_fmt,
                     )
 
         else:

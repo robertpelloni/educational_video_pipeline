@@ -44,7 +44,8 @@ export const useDataFetch = () => {
           style_preset: metadata.style_preset ?? null,
           canvas_format: metadata.canvas_format ?? null,
           platforms: metadata.platforms ?? null,
-          global_music_volume_db: metadata.global_music_volume_db ?? null
+          global_music_volume_db: metadata.global_music_volume_db ?? null,
+          transition_duration: metadata.transition_duration ?? null
         })
       });
 

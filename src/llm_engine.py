@@ -170,6 +170,10 @@ class VideoScript(BaseModel):
     ] = Field(default=["landscape", "portrait"])
     background_music: str = Field(default="assets/music/default_background.mp3")
     global_music_volume_db: float = Field(default=-18.0)
+    transition_duration: float = Field(
+        default=0.0,
+        description="Crossfade transition duration in seconds between scenes; 0 disables transitions.",
+    )
     visual_style_anchor: Optional[str] = Field(
         default=DEFAULT_STYLE_ANCHOR,
         description="Global unified visual style anchor enforced across all scenes.",
@@ -547,6 +551,7 @@ def generate_script_from_text(
         "canvas_format": ["landscape", "portrait"],
         "background_music": "assets/music/default_background.mp3",
         "global_music_volume_db": -18.0,
+        "transition_duration": 0.0,
         "visual_style_anchor": chosen_style_anchor,
         "negative_prompt": DEFAULT_NEGATIVE_PROMPT,
         "color_palette": "balanced scientific educational hues with high-contrast accents",

@@ -89,6 +89,7 @@ class GenerateRequest(BaseModel):
     canvas_format: Optional[List[str]] = Field(default=None)
     platforms: Optional[List[str]] = Field(default=None)
     global_music_volume_db: Optional[float] = Field(default=None)
+    transition_duration: Optional[float] = Field(default=None)
 
     @field_validator("topic", mode="before")
     def validate_topic(cls, v: Any) -> str:
@@ -114,6 +115,17 @@ class GenerateRequest(BaseModel):
             return None
         # Clamp to the dashboard slider range so FFmpeg stays in a safe mix.
         return max(-30.0, min(-6.0, f))
+
+    @field_validator("transition_duration", mode="before")
+    def validate_transition_duration(cls, v: Any) -> Optional[float]:
+        if v is None:
+            return None
+        try:
+            f = float(v)
+        except (TypeError, ValueError):
+            return None
+        # Clamp to the dashboard slider range (0 = concat, no overlap).
+        return max(0.0, min(2.0, f))
 
 
 class OrderTransitionRequest(BaseModel):
@@ -154,6 +166,7 @@ async def generate_video(
         payload.canvas_format,
         payload.platforms,
         payload.global_music_volume_db,
+        payload.transition_duration,
     )
 
     return {
@@ -231,7 +244,9 @@ async def submit_video(
     username: str = Depends(verify_credentials),
 ):
     topic_clean = payload.topic.strip()
-    # Dummy handler for testing the /submit endpoint edge cases
+    # Test-only contract probe for the /submit endpoint edge cases. Not a
+    # prod surface: no dashboard control or publisher targets it. Kept so the
+    # validation/rate-limit contract stays exercised without a second prod path.
     return {
         "status": "success",
         "message": f"Submission received for: '{topic_clean}'"

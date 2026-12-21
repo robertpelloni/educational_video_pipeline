@@ -22,6 +22,7 @@ function App() {
   const [platforms, setPlatforms] = useState({ youtube: true, tiktok: false, instagram: false, twitter: false });
   const [skipUpload, setSkipUpload] = useState(true);
   const [duckingDb, setDuckingDb] = useState(-18.0);
+  const [transitionSec, setTransitionSec] = useState(0);
   const [customToken, setCustomToken] = useState('');
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [authError, setAuthError] = useState('');
@@ -88,6 +89,7 @@ function App() {
       canvas_format: selectedFormats.length ? selectedFormats : ['landscape'],
       platforms: selectedPlatforms.length ? selectedPlatforms : ['youtube'],
       global_music_volume_db: duckingDb,
+      transition_duration: transitionSec,
       customToken: customToken || undefined
     });
   };
@@ -264,6 +266,22 @@ function App() {
                   step="0.5"
                   value={duckingDb}
                   onChange={(e) => setDuckingDb(parseFloat(e.target.value))}
+                  style={{ width: '100%' }}
+                />
+              </div>
+
+              <div className="form-group">
+                <label className="form-label">
+                  Scene Transition Crossfade ({transitionSec} s)
+                  <TooltipMarker text="Crossfade duration between scenes via FFmpeg xfade/acrossfade. 0 disables transitions and joins scenes with a plain concat." />
+                </label>
+                <input
+                  type="range"
+                  min="0"
+                  max="2"
+                  step="0.25"
+                  value={transitionSec}
+                  onChange={(e) => setTransitionSec(parseFloat(e.target.value))}
                   style={{ width: '100%' }}
                 />
               </div>

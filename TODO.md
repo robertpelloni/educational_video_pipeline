@@ -35,3 +35,15 @@
 - [ ] Dependabot critical ID 11: identify exact package in console; deps unpinned so no blind bumps (reported).
 - [ ] Keep stub labels: analytics `STUB_NOT_SIGNAL` random metrics, publisher stub IDs without creds, LLM mock fallback without `OPENAI_API_KEY` (reported static).
 - [ ] White-label tenants: no `data-theme`/tenant mechanism exists — reported gap, not built unasked.
+
+### Loop Tier-1 gap extraction (implemented UNRUN — needs shell-healthy pytest before push)
+- [x] `transition_duration` plumbed end-to-end: `SCHEMA` nullable key + `VideoScript` 0.0 default + mock fallback 0.0 + `GenerateRequest` clamp `[0,2]` + `run_pipeline_task` 7th arg + `useDataFetch` forward + dashboard slider 0–2s + `openapi.json` hand-edit + 2 new API tests + 4 delay asserts updated to 7 args. Default 0 = concat (behavior preserved when unset).
+- [x] Canvas-aware SD images wired: `worker.py` + `main.py` pass primary `canvas_format` (landscape-first) into prompt composer + SD call; FFmpeg per-format scale/crop unchanged.
+- [x] `/submit` dummy route: kept, labeled test-only contract probe in router comment; `openapi.json` + `tests/test_api.py` coverage unchanged.
+- [x] Ingestion scope: `ROADMAP.md` Phase 3 narrowed to Wikipedia-only; Open Library fallback moved to `IDEAS.md` future work.
+- [ ] Real-service legs stay stub-labeled (needs creds/keys, not built unasked): analytics `STUB_NOT_SIGNAL` random metrics, TikTok/Instagram/X stub IDs without creds, LLM mock fallback without `OPENAI_API_KEY`, SD endpoint `127.0.0.1:7860` unreachable here.
+
+### Loop 2026-12-21 parity re-verify (file-tools only — verified static; live legs reported/unknown, shell blocked)
+- [x] Verified static: single unified dashboard surface; ducking slider `[-30,-6]` + transition slider `0-2s` wired `App.jsx` -> `useDataFetch` -> `POST /generate`; task Poll + analytics Fetch disable with tooltips on blank ids; auth Verify + Close wired; tray guide is a code command; `--bg-card` light default + dark override; `dashboard-grid` collapses at 1024px; no dead links/silent no-ops found.
+- [x] Verified static: `_broker_reachable` 503 fail-fast on `/generate` + `/orders`; ducking/transition clamps in `api_router.py` + `worker.py`; `STUB_NOT_SIGNAL` + stub IDs + mock fallback labels intact; secrets placeholders only.
+- [ ] Reported/unknown (shell blocked, no retry): full pytest/build, live route crawl with telemetry, Muse.ai sweep + multi-model consensus, push outcome. No commit/push (ladder: checks could not run).

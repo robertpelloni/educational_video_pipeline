@@ -36,7 +36,7 @@ def test_generate_video_endpoint_success(_mock_broker):
         assert response.json()["topic"] == "Black hole"
         assert response.json()["task_id"] == "test-task-id-123"
         mock_delay.assert_called_once_with(
-            "Black hole", True, "cinematic_documentary", None, None, None
+            "Black hole", True, "cinematic_documentary", None, None, None, None
         )
 
 
@@ -184,7 +184,7 @@ def test_generate_video_endpoint_wrong_type_boolean(_mock_broker):
         response = client.post("/generate", json=payload, headers=auth_headers)
 
     assert response.status_code == 200
-    mock_delay.assert_called_once_with("Valid Topic", True, None, None, None, None)
+    mock_delay.assert_called_once_with("Valid Topic", True, None, None, None, None, None)
 
 
 @patch.dict(os.environ, {"API_PASSWORD": "local_dev_password"})
@@ -464,7 +464,7 @@ def test_generate_ducking_db_passthrough(_mock_broker):
 
         assert response.status_code == 200
         mock_delay.assert_called_once_with(
-            "Heart", True, None, None, None, -12.5
+            "Heart", True, None, None, None, -12.5, None
         )
 
 
@@ -482,5 +482,41 @@ def test_generate_ducking_db_clamped(_mock_broker):
 
         assert response.status_code == 200
         mock_delay.assert_called_once_with(
-            "Heart", True, None, None, None, -6.0
+            "Heart", True, None, None, None, -6.0, None
+        )
+
+
+@patch.dict(os.environ, {"API_PASSWORD": "local_dev_password"})
+@patch("src.api_router._broker_reachable", return_value=True)
+def test_generate_transition_duration_passthrough(_mock_broker):
+    """Transition slider: dashboard seconds reach the Celery task."""
+    from src.api_router import limiter
+    limiter.reset()
+
+    payload = {"topic": "Heart", "transition_duration": 1.0}
+    with patch("src.api_router.run_pipeline_task.delay") as mock_delay:
+        mock_delay.return_value.id = "transition-task-1"
+        response = client.post("/generate", json=payload, headers=auth_headers)
+
+        assert response.status_code == 200
+        mock_delay.assert_called_once_with(
+            "Heart", True, None, None, None, None, 1.0
+        )
+
+
+@patch.dict(os.environ, {"API_PASSWORD": "local_dev_password"})
+@patch("src.api_router._broker_reachable", return_value=True)
+def test_generate_transition_duration_clamped(_mock_broker):
+    """Transition slider: out-of-range seconds clamp to [0, 2], not queued raw."""
+    from src.api_router import limiter
+    limiter.reset()
+
+    payload = {"topic": "Heart", "transition_duration": 9.0}
+    with patch("src.api_router.run_pipeline_task.delay") as mock_delay:
+        mock_delay.return_value.id = "transition-task-2"
+        response = client.post("/generate", json=payload, headers=auth_headers)
+
+        assert response.status_code == 200
+        mock_delay.assert_called_once_with(
+            "Heart", True, None, None, None, None, 2.0
         )

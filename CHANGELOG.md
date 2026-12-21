@@ -60,6 +60,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Broker-down dispatches fail fast: `POST /generate` and `POST /orders`
   return 503 when Redis is unreachable instead of blocking the event loop
   in kombu retries (`openapi.json` regenerated with the 503 responses).
+- Tier-1 contract gaps closed (UNRUN — needs shell-healthy `pytest` before
+  version bump/push): `transition_duration` plumbed end-to-end (schema +
+  `VideoScript`/`GenerateRequest` + worker 7th arg + dashboard slider 0–2s,
+  default 0 = concat); SD image generation is canvas-aware (primary
+  `canvas_format`, landscape-first); `/submit` labeled test-only contract
+  probe; ingestion scope narrowed to Wikipedia-only (Open Library → `IDEAS.md`).
 
 ### Changed
 - `openapi.json` and `postman_collection.json` updated to parity with

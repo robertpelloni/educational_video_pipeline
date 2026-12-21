@@ -17,6 +17,7 @@ SCHEMA = {
         },
         "background_music": {"type": "string"},
         "global_music_volume_db": {"type": "number"},
+        "transition_duration": {"type": ["number", "null"]},
         "visual_style_anchor": {"type": ["string", "null"]},
         "negative_prompt": {"type": ["string", "null"]},
         "color_palette": {"type": ["string", "null"]},

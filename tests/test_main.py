@@ -115,10 +115,11 @@ def test_main_pipeline_execution_with_topic(mock_exists):
             analytics_feedback="test_feedback",
         )
         mock_generate_image.assert_called_once_with(
-            "Educational illustration regarding: The heart is an organ.",
+            "Educational illustration regarding: The heart is an organ. Spatial layout: 16:9 widescreen composition, expansive view.",
             "assets/images/heart_scene_1.png",
             negative_prompt=None,
             style_anchor=None,
+            canvas_format="landscape",
         )
 
         mock_generate_audio.assert_called_once_with(mock_llm_config)

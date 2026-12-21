@@ -376,6 +376,17 @@
               }
             ],
             "title": "Global Music Volume Db"
+          },
+          "transition_duration": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transition Duration"
           }
         },
         "type": "object",

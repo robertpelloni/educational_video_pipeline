@@ -15,7 +15,7 @@
 - [x] Create multi-layout rendering outputs concurrently (1080x1920 for YouTube Shorts / TikTok vs. 1920x1080 for standard YouTube).
 
 ### Phase 3: Content Ingestion Automation
-- [x] Connect the pipeline to public APIs (e.g. Wikipedia, Open Library) for raw text content gathering.
+- [x] Connect the pipeline to public APIs (Wikipedia) for raw text content gathering. Open Library fallback is future work (see `IDEAS.md`).
 - [x] Integrate local or hosted LLM endpoints to structure raw text into the `script.json` schema.
 - [x] Interface with ComfyUI or Stable Diffusion WebUI API to generate the scene images automatically via prompts.
 
@@ -40,3 +40,10 @@
 ### Phase 8: Parity-First Dashboard (2026-12-21)
 - [x] Ducking slider end-to-end: `App.jsx` -> `useDataFetch` -> `POST /generate` (`global_music_volume_db`) -> Celery override -> FFmpeg `volume` filter.
 - [x] Single unified surface: one studio form; no duplicate quick-form or split result banners.
+
+### Phase 9: Tier-1 Contract Gaps (implemented UNRUN — needs shell-healthy pytest + live regen before push)
+- [x] `transition_duration`: plumbed prod control end-to-end (`SCHEMA` + `VideoScript` 0.0 default + mock fallback + `GenerateRequest` clamp `[0,2]` + worker 7th arg override + `useDataFetch` + dashboard slider 0–2s + `openapi.json` + 2 API tests). Default 0 preserves concat behavior.
+- [x] Canvas-aware SD generation: `worker.py` + `main.py` pass primary `canvas_format` (landscape-first) into `compose_scene_visual_prompt` + `generate_image_from_prompt` instead of the portrait default.
+- [x] `/submit` dummy: kept and labeled test-only contract probe (router comment + this phase); frontend never targets it; tests keep covering validation/rate-limit.
+- [x] Ingestion scope: narrowed Phase 3 wording to Wikipedia-only; Open Library fallback moved to `IDEAS.md` future work.
+- [ ] Real-service replacements stay gated: analytics, TikTok/Instagram/X publishers, LLM key, SD endpoint (creds/keys via vault, no values in repo).
