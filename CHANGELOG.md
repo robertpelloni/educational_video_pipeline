@@ -18,6 +18,58 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] - steady-state maintenance (Dec 2026, execution-UNVERIFIED)
+
+### Added
+- `GET /status` unauthenticated health probe (project version + Redis
+  reachability flag) for the desktop tray manager (`src/tray_icon.py`).
+- `POST /auth/verify` Phase-7 token-refresh handshake probe (verifies Basic
+  credentials without touching the Celery queue).
+- `GET /analytics/{project_id}` serving the dashboard analytics card via the
+  analytics stub; `POST /orders` dispatching the `transition_order_status`
+  demo task for the ERP Order Event Simulator.
+- `GET /tasks/{task_id}` task-status polling for the dashboard Celery Task
+  Tracker (`30/minute` limit for the ~3s poll cadence; blank ids are 400;
+  broker trouble reports `UNKNOWN` instead of a 500), plus the tracker's
+  polling effect in `frontend/src/App.jsx`.
+- `k8s/redis-deployment.yaml` (Deployment + ClusterIP Service) backing the
+  `redis:6379` host referenced by the k8s manifests and `DEPLOY.md`.
+
+### Fixed
+- `useDataFetch` now forwards `style_preset`/`canvas_format`/`platforms` to
+  `POST /generate`; `run_pipeline_task` accepts all five fields and explicit
+  dashboard selections override LLM-generated config values.
+- `stop_services.sh` fallback redis pkill narrowed to
+  `redis-server.*--port 6380`, matching the 0.3.1 tray blast-radius fix.
+- `useDataFetch` sends `Authorization: Basic btoa(metadata.customToken)`
+  when the Phase-7 handshake token is present, so a refreshed token
+  applies to `/generate` calls without halting background processors
+  (falls back to the Vite dev-proxy credentials otherwise).
+- Vite dev proxy (`frontend/vite.config.js`) only injects its env-derived
+  Basic credentials when the incoming request has no `Authorization`
+  header, so an explicit Phase-7 `customToken` is never overwritten.
+- `start_services.sh` exports `CELERY_BROKER_URL` (project redis on port
+  6380) before `uvicorn` starts, so `GET /status` probes the project
+  broker instead of the default 6379.
+- Dashboard 401s outside `useDataFetch` now surface the Phase-7 handshake
+  modal: Celery task polling, analytics fetch, and order transition all
+  open the auth modal on HTTP 401 instead of silently keeping stale state.
+- Dashboard style wiring: `frontend/src/main.jsx` now imports `index.css`
+  so the `:root` vars `dashboard.css` references resolve, and `--text-muted`
+  is defined (light + dark) for the two `App.jsx` inline uses.
+
+### Changed
+- `openapi.json` and `postman_collection.json` updated to parity with
+  `src/api_router.py` (new routes, `GenerateRequest` fields, 400/401/429
+  responses); checked in by hand-edit, generator re-run pending a healthy
+  shell. `README.md` status block and `TEST_GAPS_SUMMARY.md` item 5 updated
+  to match.
+- `frontend/e2e.spec.cjs` strengthened from two trivial h1 asserts to real
+  card-render + Phase-6 branch-interaction coverage; `frontend/playwright.config.cjs`
+  (baseURL + vite/backend webServers) is the documented runner config.
+- `HANDOFF.md` render notes rewritten to `ffmpeg-python` (`moviepy` retired);
+  `ROADMAP.md` Phase 7 both boxes checked (401 handshake via `POST /auth/verify`).
+
 ## [0.3.0] - Unreleased
 
 ### Added

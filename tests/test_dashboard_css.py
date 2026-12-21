@@ -8,6 +8,8 @@ import re
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP_JSX = os.path.join(REPO_ROOT, "frontend", "src", "App.jsx")
 DASHBOARD_CSS = os.path.join(REPO_ROOT, "frontend", "src", "dashboard.css")
+MAIN_JSX = os.path.join(REPO_ROOT, "frontend", "src", "main.jsx")
+INDEX_CSS = os.path.join(REPO_ROOT, "frontend", "src", "index.css")
 
 
 def _used_classes():
@@ -45,3 +47,17 @@ def test_single_responsive_breakpoint():
         css = f.read()
     assert "@media (max-width: 1024px)" in css
     assert ".dashboard-grid" in css
+
+
+def test_main_imports_index_css():
+    """dashboard.css vars resolve only when main.jsx loads index.css."""
+    with open(MAIN_JSX, "r", encoding="utf-8") as f:
+        source = f.read()
+    assert "./index.css" in source
+
+
+def test_text_muted_defined():
+    """--text-muted is used by App.jsx inline styles, so it must exist."""
+    with open(INDEX_CSS, "r", encoding="utf-8") as f:
+        css = f.read()
+    assert "--text-muted" in css
