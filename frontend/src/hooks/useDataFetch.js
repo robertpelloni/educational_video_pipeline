@@ -7,6 +7,7 @@ export const useDataFetch = () => {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [unauthorized, setUnauthorized] = useState(false);
   const cache = useRef(new Map());
 
   const fetchData = useCallback(async (topic, metadata = {}) => {
@@ -21,21 +22,36 @@ export const useDataFetch = () => {
 
     setLoading(true);
     setError(null);
+    setUnauthorized(false);
 
     try {
-      // The API proxy server (Vite or Nginx) must inject the Authorization header or session securely.
-      // We do not hardcode secrets into the frontend build.
+      // The API proxy server (Vite or Nginx) injects a dev Authorization
+      // header, but an explicit Phase-7 handshake token (metadata.customToken
+      // as "user:password") takes precedence so a refreshed token applies to
+      // generate calls without halting background processors.
+      const headers = {
+        'Content-Type': 'application/json'
+      };
+      if (metadata.customToken) {
+        headers['Authorization'] = `Basic ${btoa(metadata.customToken)}`;
+      }
       const response = await fetch('/api/generate', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
+        headers,
         body: JSON.stringify({
           topic: topic,
-          skip_upload: metadata.skip_upload ?? true
+          skip_upload: metadata.skip_upload ?? true,
+          style_preset: metadata.style_preset ?? null,
+          canvas_format: metadata.canvas_format ?? null,
+          platforms: metadata.platforms ?? null,
+          global_music_volume_db: metadata.global_music_volume_db ?? null
         })
       });
 
+      if (response.status === 401) {
+        setUnauthorized(true);
+        throw new Error('API returned status: 401 Unauthorized — authentication required.');
+      }
       if (!response.ok) {
         throw new Error(`API returned status: ${response.status}`);
       }
@@ -55,5 +71,5 @@ export const useDataFetch = () => {
     }
   }, []);
 
-  return { data, loading, error, fetchData };
+  return { data, loading, error, fetchData, unauthorized, setUnauthorized };
 };

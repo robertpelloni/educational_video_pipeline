@@ -4,7 +4,7 @@
 
 ### Phase 1: Core Content Pipeline
 - [x] Basic programmatic TTS voice generation via `edge-tts`.
-- [x] Dynamic audio ducking of background music over vocals using `moviepy`.
+- [x] Dynamic audio ducking of background music over vocals (FFmpeg `volume` filter, `10 ^ (dB / 20.0)`; `moviepy` retired).
 - [x] Static image assembly to dynamic MP4 with basic Ken Burns zoom effects.
 - [x] Resumable chunked uploads to YouTube Data API v3.
 
@@ -20,7 +20,7 @@
 - [x] Interface with ComfyUI or Stable Diffusion WebUI API to generate the scene images automatically via prompts.
 
 ### Phase 4: CI/CD, Containerization & Orchestration
-- [x] Dockerize the entire application (`Dockerfile`, `docker-compose.yml`) ensuring FFmpeg and dependencies are cleanly packaged.
+- [x] Dockerize the entire application (`Dockerfile`; no `docker-compose.yml` checked in — see `DEPLOY.md`) ensuring FFmpeg and dependencies are cleanly packaged.
 - [x] Deploy via Kubernetes and asynchronous queue managers (like Celery/Redis) for batch video processing at scale.
 - [x] Build a React-based interactive web frontend for previewing generated videos before triggering the YouTube publisher.
 - [x] Implement backend routing (`FastAPI`) to expose pipeline orchestration to the frontend UI.
@@ -35,4 +35,8 @@
 
 ### Phase 7: Dynamic User Validation
 - [x] Migrate the hardcoded dummy configurations in local test runners to dynamically resolved environment variables injected securely at build time.
-- [ ] Implement an explicit interactive token-refresh handshake on the UI, intercepting 401s smoothly without terminating background queue processors.
+- [x] Implement an explicit interactive token-refresh handshake on the UI, intercepting 401s smoothly without terminating background queue processors.
+
+### Phase 8: Parity-First Dashboard (2026-12-21)
+- [x] Ducking slider end-to-end: `App.jsx` -> `useDataFetch` -> `POST /generate` (`global_music_volume_db`) -> Celery override -> FFmpeg `volume` filter.
+- [x] Single unified surface: one studio form; no duplicate quick-form or split result banners.

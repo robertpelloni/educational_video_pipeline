@@ -21,5 +21,9 @@
 - [x] Initialize `VISION.md` to break down the user-satisfaction design per the autonomy directive.
 - [x] Initialize `DEPLOY.md` outlining API key procurement for local environments.
 - [x] Initialize `CHANGELOG.md` to track global version string increments.
+
+### Tier-1 Parity Fixes (2026-12-21 loop)
+- [x] **Ducking passthrough**: dashboard slider now reaches `POST /generate` (`global_music_volume_db`), validated/clamped `[-30, -6]`, forwarded through Celery override into FFmpeg mix.
+- [x] **Single unified surface**: removed duplicate top quick-form; dashboard studio card is the one UI (result/error states live in-card).
 - [x] Initialize `IDEAS.md` for aggressive pivots and feature expansion tracking.
 - [x] Initialize `MEMORY.md` for ongoing internal architectural observations.

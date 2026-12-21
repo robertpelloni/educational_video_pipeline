@@ -70,10 +70,21 @@ celery_app = Celery("video_pipeline", broker=redis_url, backend=redis_url)
 
 @celery_app.task(name="run_video_pipeline_task", soft_time_limit=300, time_limit=360)
 @async_queue_wrapper
-def run_pipeline_task(topic: str, skip_upload: bool, style_preset: str = None):
+def run_pipeline_task(
+    topic: str,
+    skip_upload: bool,
+    style_preset: str = None,
+    canvas_format=None,
+    platforms=None,
+    global_music_volume_db=None,
+):
     """
     Executes the end-to-end video pipeline as a distributed Celery task.
     Implements a 5 minute soft timeout to catch FFmpeg hanging processes safely.
+
+    canvas_format/platforms are explicit dashboard overrides: when provided
+    (not None), they replace the LLM-generated config values so user
+    selections survive end-to-end. None keeps the LLM-generated values.
     """
     logger.info(
         f"Celery Task: Initiating autonomous end-to-end generation for topic: '{topic}'"
@@ -96,6 +107,23 @@ def run_pipeline_task(topic: str, skip_upload: bool, style_preset: str = None):
         style_preset=style_preset,
     )
     jsonschema.validate(instance=config, schema=SCHEMA)
+
+    # 1c-override. Explicit dashboard selections win over LLM defaults.
+    if canvas_format is not None:
+        config["canvas_format"] = (
+            [canvas_format] if isinstance(canvas_format, str) else list(canvas_format)
+        )
+    if platforms is not None:
+        config["platforms"] = (
+            [platforms] if isinstance(platforms, str) else list(platforms)
+        )
+    if global_music_volume_db is not None:
+        try:
+            ducking = float(global_music_volume_db)
+        except (TypeError, ValueError):
+            ducking = None
+        if ducking is not None:
+            config["global_music_volume_db"] = max(-30.0, min(-6.0, ducking))
 
     # 1c. Image Generation
     logger.info("Generating visual assets...")

@@ -1,6 +1,18 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useDataFetch } from './hooks/useDataFetch';
 import { InteractivePlayer } from './components/InteractivePlayer';
+
+function TooltipMarker({ text }) {
+  return (
+    <span
+      title={text}
+      style={{ marginLeft: '6px', cursor: 'help', fontSize: '12px' }}
+      aria-label={text}
+    >
+      &#9432;
+    </span>
+  );
+}
 
 function App() {
   const [topic, setTopic] = useState('');
@@ -13,6 +25,54 @@ function App() {
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [authError, setAuthError] = useState('');
   const [authSuccess, setAuthSuccess] = useState('');
+  const [authRequired, setAuthRequired] = useState(false);
+  const { data, loading, error, fetchData, unauthorized, setUnauthorized } = useDataFetch();
+
+  useEffect(() => {
+    if (unauthorized) {
+      setAuthRequired(true);
+      setShowAuthModal(true);
+    }
+  }, [unauthorized]);
+  const [activeTaskId, setActiveTaskId] = useState('');
+  const [pollingActive, setPollingActive] = useState(false);
+  const [taskDetails, setTaskDetails] = useState(null);
+  const [analyticsProject, setAnalyticsProject] = useState('');
+  const [analyticsLoading, setAnalyticsLoading] = useState(false);
+  const [analyticsData, setAnalyticsData] = useState(null);
+  const [orderId, setOrderId] = useState('');
+  const [orderStatus, setOrderStatus] = useState('PENDING');
+  const [orderDispatchResult, setOrderDispatchResult] = useState(null);
+
+  useEffect(() => {
+    if (!pollingActive || !activeTaskId.trim()) return;
+    let cancelled = false;
+    const headers = customToken ? { Authorization: `Basic ${btoa(customToken)}` } : {};
+    const poll = async () => {
+      try {
+        const res = await fetch(`/api/tasks/${encodeURIComponent(activeTaskId.trim())}`, { headers });
+        if (res.status === 401) {
+          if (!cancelled) {
+            setAuthRequired(true);
+            setShowAuthModal(true);
+          }
+          return;
+        }
+        if (res.ok) {
+          const json = await res.json();
+          if (!cancelled) setTaskDetails(json);
+        }
+      } catch {
+        // Keep the last details; the next tick retries.
+      }
+    };
+    poll();
+    const timer = setInterval(poll, 3000);
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+    };
+  }, [pollingActive, activeTaskId, customToken]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -26,6 +86,7 @@ function App() {
       style_preset: stylePreset,
       canvas_format: selectedFormats.length ? selectedFormats : ['landscape'],
       platforms: selectedPlatforms.length ? selectedPlatforms : ['youtube'],
+      global_music_volume_db: duckingDb,
       customToken: customToken || undefined
     });
   };
@@ -44,6 +105,7 @@ function App() {
       if (res.ok) {
         setAuthSuccess('Token verified successfully! Background processors retained.');
         setAuthRequired(false);
+        if (typeof setUnauthorized === 'function') setUnauthorized(false);
         setTimeout(() => setShowAuthModal(false), 1200);
       } else {
         setAuthError('Authentication handshake rejected: 401 Unauthorized.');
@@ -59,6 +121,11 @@ function App() {
     try {
       const headers = customToken ? { Authorization: `Basic ${btoa(customToken)}` } : {};
       const res = await fetch(`/api/analytics/${encodeURIComponent(analyticsProject.trim())}`, { headers });
+      if (res.status === 401) {
+        setAuthRequired(true);
+        setShowAuthModal(true);
+        return;
+      }
       if (res.ok) {
         const json = await res.json();
         setAnalyticsData(json);
@@ -78,6 +145,11 @@ function App() {
         headers,
         body: JSON.stringify({ order_id: orderId, new_status: orderStatus })
       });
+      if (res.status === 401) {
+        setAuthRequired(true);
+        setShowAuthModal(true);
+        return;
+      }
       if (res.ok) {
         const json = await res.json();
         setOrderDispatchResult(json);
@@ -91,38 +163,7 @@ function App() {
     <div style={{ maxWidth: '600px', margin: '50px auto', fontFamily: 'sans-serif' }}>
       <h1>Educational Video Pipeline</h1>
 
-      <form onSubmit={handleSubmit} style={{ marginBottom: '20px' }}>
-        <input
-          type="text"
-          value={topic}
-          onChange={(e) => setTopic(e.target.value)}
-          placeholder="Enter a topic (e.g. Heart)"
-          style={{ width: '70%', padding: '10px', fontSize: '16px' }}
-        />
-        <button
-          type="submit"
-          disabled={loading}
-          style={{ padding: '10px 20px', fontSize: '16px', marginLeft: '10px' }}
-        >
-          {loading ? 'Generating...' : 'Generate Video'}
-        </button>
-      </form>
-
-      {error && (
-        <div style={{ color: 'red', padding: '10px', border: '1px solid red', marginBottom: '20px' }}>
-          <strong>Error: </strong> {error}
-        </div>
-      )}
-
-      {data && (
-        <div style={{ padding: '20px', border: '1px solid #ddd', borderRadius: '8px', backgroundColor: '#f9f9f9' }}>
-          <h3>Job Dispatched Successfully!</h3>
-          <p><strong>Task ID:</strong> {data.task_id}</p>
-          <p><strong>Topic:</strong> {data.topic}</p>
-          <p><strong>Status:</strong> {data.status}</p>
-          <p><em>Check the Celery worker logs to monitor background compilation progress.</em></p>
-
-      {/* Main Grid: Prominent Generator & Monitoring Hub */}
+      {/* Main Grid: Prominent Generator & Monitoring Hub - single unified surface */}
       <div className="dashboard-grid">
         {/* Left Column: High-Value Core Workflows */}
         <div>
@@ -133,7 +174,7 @@ function App() {
               <TooltipMarker text="Submits a topic to Wikipedia ingestion, GPT-4o structured script drafting, Stable Diffusion image generation, edge-tts subtitles, and FFmpeg composition." />
             </h2>
 
-            <form onSubmit={handleGenerate}>
+            <form onSubmit={handleSubmit}>
               <div className="form-group">
                 <label className="form-label">
                   Topic Prompt

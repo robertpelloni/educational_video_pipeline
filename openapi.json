@@ -3,7 +3,7 @@
   "info": {
     "title": "Educational Video Pipeline API",
     "description": "REST endpoint to trigger autonomous video generation",
-    "version": "0.1.0"
+    "version": "0.3.1"
   },
   "paths": {
     "/generate": {
@@ -47,6 +47,51 @@
                 }
               }
             }
+          }
+        },
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ]
+      }
+    },
+    "/status": {
+      "get": {
+        "summary": "Get Status",
+        "description": "Unauthenticated health probe for the desktop tray manager.\n\nReturns the project version plus a best-effort Redis reachability flag.\nNever raises: a degraded dependency reports False, not a 500, so the\ntray reports Offline content instead of an HTTP error.",
+        "operationId": "get_status_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/verify": {
+      "post": {
+        "summary": "Verify Auth Token",
+        "description": "Phase-7 token-refresh handshake probe.\n\nVerifies Basic credentials without touching the Celery queue, so the\ndashboard auth modal can re-handshake mid-run without halting\nbackground processors. A 200 means the token is good; bad\ncredentials fail in verify_credentials with a 401.",
+        "operationId": "verify_auth_token_auth_verify_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "429": {
+            "description": "Too Many Requests"
           }
         },
         "security": [
@@ -105,6 +150,161 @@
           }
         ]
       }
+    },
+    "/analytics/{project_id}": {
+      "get": {
+        "summary": "Get Project Analytics",
+        "description": "Serves the dashboard Cross-Platform Analytics card.\n\nWraps the analytics stub (random simulated metrics + LLM feedback\nheuristic) so the frontend no longer 404s. Read-only, but kept\nbehind Basic auth like the other data-plane endpoints.",
+        "operationId": "get_project_analytics_analytics__project_id__get",
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Empty project id"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/orders": {
+      "post": {
+        "summary": "Dispatch Order Transition",
+        "description": "Dispatches the ERP order-event demo task the dashboard drives.\n\nQueues transition_order_status on Celery and returns its task id,\nmatching the shape the dashboard Order Event Simulator renders.",
+        "operationId": "dispatch_order_transition_orders_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderTransitionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Empty order id"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ]
+      }
+    },
+    "/tasks/{task_id}": {
+      "get": {
+        "summary": "Get Task Status",
+        "description": "Polls a Celery task's state for the dashboard Task Tracker.\n\nReturns the shape the tracker card renders (`status`, `ready`,\n`result`). The limit is looser than the 5/minute dispatch endpoints\nbecause the dashboard polls this on a ~3s interval while active.\nNever raises on broker trouble: an unreachable backend reports\n`UNKNOWN` instead of a 500, so polling keeps showing last state\nrather than erroring the card.",
+        "operationId": "get_task_status_tasks__task_id__get",
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Task Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Empty task id"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -120,6 +320,56 @@
             "type": "boolean",
             "title": "Skip Upload",
             "default": true
+          },
+          "style_preset": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Style Preset"
+          },
+          "canvas_format": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Canvas Format"
+          },
+          "platforms": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Platforms"
+          },
+          "global_music_volume_db": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Global Music Volume Db"
           }
         },
         "type": "object",
@@ -137,6 +387,24 @@
         },
         "type": "object",
         "title": "HTTPValidationError"
+      },
+      "OrderTransitionRequest": {
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "title": "Order Id"
+          },
+          "new_status": {
+            "type": "string",
+            "title": "New Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "order_id",
+          "new_status"
+        ],
+        "title": "OrderTransitionRequest"
       },
       "ValidationError": {
         "properties": {
