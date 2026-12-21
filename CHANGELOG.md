@@ -57,6 +57,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Dashboard style wiring: `frontend/src/main.jsx` now imports `index.css`
   so the `:root` vars `dashboard.css` references resolve, and `--text-muted`
   is defined (light + dark) for the two `App.jsx` inline uses.
+- Broker-down dispatches fail fast: `POST /generate` and `POST /orders`
+  return 503 when Redis is unreachable instead of blocking the event loop
+  in kombu retries (`openapi.json` regenerated with the 503 responses).
 
 ### Changed
 - `openapi.json` and `postman_collection.json` updated to parity with

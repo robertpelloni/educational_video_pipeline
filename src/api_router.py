@@ -52,6 +52,27 @@ def verify_credentials(credentials: HTTPBasicCredentials = Depends(security)):
 
 limiter = Limiter(key_func=get_remote_address)
 
+
+def _broker_reachable() -> bool:
+    """Fast Celery broker check so dispatch endpoints fail 503 quickly.
+
+    A direct `.delay()` with a dead broker blocks the event loop in kombu
+    retries; this socket probe (same logic as the `/status` health check)
+    lets us reject with 503 before touching Celery.
+    """
+    try:
+        broker = os.environ.get(
+            "CELERY_BROKER_URL", "redis://localhost:6379/0"
+        )
+        parsed = urlparse(broker)
+        host = parsed.hostname or "localhost"
+        port = parsed.port or 6379
+        with socket.create_connection((host, port), timeout=0.5):
+            return True
+    except Exception:
+        return False
+
+
 app = FastAPI(
     title="Educational Video Pipeline API",
     description="REST endpoint to trigger autonomous video generation",
@@ -105,7 +126,8 @@ class OrderTransitionRequest(BaseModel):
     responses={
         400: {"description": "Bad Request - Empty topic"},
         401: {"description": "Unauthorized"},
-        429: {"description": "Too Many Requests"}
+        429: {"description": "Too Many Requests"},
+        503: {"description": "Service Unavailable - Queue broker unreachable"},
     }
 )
 @limiter.limit("5/minute")
@@ -115,6 +137,14 @@ async def generate_video(
     username: str = Depends(verify_credentials),
 ):
     topic_clean = payload.topic.strip()
+
+    # Fail fast when the broker is down: .delay() would block the event
+    # loop in kombu retries instead of raising.
+    if not _broker_reachable():
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Queue broker unavailable. Start Redis and retry.",
+        )
 
     # Dispatch the job to the distributed Celery queue
     task = run_pipeline_task.delay(
@@ -155,18 +185,7 @@ async def get_status():
     except Exception:
         pass
 
-    redis_connected = False
-    try:
-        broker = os.environ.get(
-            "CELERY_BROKER_URL", "redis://localhost:6379/0"
-        )
-        parsed = urlparse(broker)
-        host = parsed.hostname or "localhost"
-        port = parsed.port or 6379
-        with socket.create_connection((host, port), timeout=0.5):
-            redis_connected = True
-    except Exception:
-        redis_connected = False
+    redis_connected = _broker_reachable()
 
     return {
         "status": "ok",
@@ -254,7 +273,8 @@ async def get_project_analytics(
     responses={
         400: {"description": "Bad Request - Empty order id"},
         401: {"description": "Unauthorized"},
-        429: {"description": "Too Many Requests"}
+        429: {"description": "Too Many Requests"},
+        503: {"description": "Service Unavailable - Queue broker unreachable"},
     }
 )
 @limiter.limit("5/minute")
@@ -275,6 +295,11 @@ async def dispatch_order_transition(
             detail="order_id must not be empty",
         )
     status_clean = payload.new_status.strip()
+    if not _broker_reachable():
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Queue broker unavailable. Start Redis and retry.",
+        )
     task = transition_order_status.delay(order_clean, status_clean)
     return {
         "status": "success",

@@ -1,4 +1,3 @@
-import pytest
 import os
 from fastapi.testclient import TestClient
 from unittest.mock import patch, MagicMock
@@ -20,7 +19,8 @@ def test_generate_video_endpoint_unauthorized():
 
 
 @patch.dict(os.environ, {"API_PASSWORD": "local_dev_password"})
-def test_generate_video_endpoint_success():
+@patch("src.api_router._broker_reachable", return_value=True)
+def test_generate_video_endpoint_success(_mock_broker):
     payload = {
         "topic": "Black hole",
         "skip_upload": True,
@@ -41,7 +41,8 @@ def test_generate_video_endpoint_success():
 
 
 @patch.dict(os.environ, {"API_PASSWORD": "local_dev_password"})
-def test_generate_video_endpoint_empty_topic():
+@patch("src.api_router._broker_reachable", return_value=True)
+def test_generate_video_endpoint_empty_topic(_mock_broker):
     payload = {"topic": "   ", "skip_upload": True}
 
     with patch("src.api_router.run_pipeline_task.delay") as mock_delay:
@@ -53,7 +54,8 @@ def test_generate_video_endpoint_empty_topic():
 
 
 @patch.dict(os.environ, {"API_PASSWORD": "local_dev_password"})
-def test_generate_video_endpoint_missing_payload():
+@patch("src.api_router._broker_reachable", return_value=True)
+def test_generate_video_endpoint_missing_payload(_mock_broker):
     with patch("src.api_router.run_pipeline_task.delay") as mock_delay:
         mock_delay.return_value.id = "test-task-id-123"
         response = client.post("/generate", json={}, headers=auth_headers)
@@ -89,27 +91,48 @@ def test_generate_video_endpoint_invalid_credentials():
 
 
 @patch.dict(os.environ, {"API_PASSWORD": "local_dev_password"})
-def test_generate_video_endpoint_celery_broker_failure():
+@patch("src.api_router._broker_reachable", return_value=False)
+def test_generate_video_endpoint_celery_broker_failure(_mock_broker):
     """
-    Tests edge case where the message broker (Redis) is down or Celery fails to queue the task.
+    Broker down: /generate fails fast with 503 instead of blocking the
+    event loop in kombu retries. delay must never be reached.
     """
     payload = {"topic": "Black hole", "skip_upload": True}
 
     with patch("src.api_router.run_pipeline_task.delay") as mock_delay:
-        # Simulate a connection error to Redis/Celery
-        mock_delay.side_effect = ConnectionError("Connection to Redis failed")
+        response = client.post("/generate", json=payload, headers=auth_headers)
 
-        # FastAPI's default exception handler will catch unhandled exceptions and return a 500,
-        # but we need to ensure our application raises an HTTP exception properly if we wanted to trap it.
-        # Currently, api_router doesn't trap Celery errors, so it will bubble up as a 500 Internal Server Error.
-
-        # We expect the test client to catch the 500.
-        with pytest.raises(Exception):
-            client.post("/generate", json=payload, headers=auth_headers)
+        assert response.status_code == 503
+        assert "broker" in response.json()["detail"].lower()
+        mock_delay.assert_not_called()
 
 
 @patch.dict(os.environ, {"API_PASSWORD": "local_dev_password"})
-def test_generate_video_endpoint_rate_limiting():
+@patch("src.api_router._broker_reachable", return_value=False)
+def test_orders_endpoint_broker_failure(_mock_broker):
+    """Broker down: /orders fails fast with 503, never queues."""
+    payload = {"order_id": "ORD-1", "new_status": "PROCESSING"}
+    with patch("src.api_router.transition_order_status.delay") as mock_delay:
+        response = client.post("/orders", json=payload, headers=auth_headers)
+
+        assert response.status_code == 503
+        mock_delay.assert_not_called()
+
+
+@patch.dict(
+    os.environ,
+    {"API_PASSWORD": "local_dev_password", "CELERY_BROKER_URL": "redis://localhost:1/0"},
+)
+def test_broker_reachable_false_on_closed_port():
+    """Helper reports False fast against a port nothing listens on."""
+    from src.api_router import _broker_reachable
+
+    assert _broker_reachable() is False
+
+
+@patch.dict(os.environ, {"API_PASSWORD": "local_dev_password"})
+@patch("src.api_router._broker_reachable", return_value=True)
+def test_generate_video_endpoint_rate_limiting(_mock_broker):
     from src.api_router import limiter
 
     limiter.reset()
@@ -132,7 +155,8 @@ def test_generate_video_endpoint_rate_limiting():
         assert response.status_code == 429
 
 @patch.dict(os.environ, {"API_PASSWORD": "local_dev_password"})
-def test_generate_video_endpoint_topic_too_long():
+@patch("src.api_router._broker_reachable", return_value=True)
+def test_generate_video_endpoint_topic_too_long(_mock_broker):
     from src.api_router import limiter
     limiter.reset()
 
@@ -148,7 +172,8 @@ def test_generate_video_endpoint_topic_too_long():
     assert response.json()["topic"] == "A" * 255
 
 @patch.dict(os.environ, {"API_PASSWORD": "local_dev_password"})
-def test_generate_video_endpoint_wrong_type_boolean():
+@patch("src.api_router._broker_reachable", return_value=True)
+def test_generate_video_endpoint_wrong_type_boolean(_mock_broker):
     from src.api_router import limiter
     limiter.reset()
 
@@ -247,7 +272,8 @@ def test_analytics_endpoint_unauthorized():
 
 
 @patch.dict(os.environ, {"API_PASSWORD": "local_dev_password"})
-def test_orders_endpoint_success():
+@patch("src.api_router._broker_reachable", return_value=True)
+def test_orders_endpoint_success(_mock_broker):
     """Order simulator: valid payload dispatches the Celery task and echoes ids."""
     from src.api_router import limiter
     limiter.reset()
@@ -425,7 +451,8 @@ def test_status_endpoint_redis_down_reports_false():
 
 
 @patch.dict(os.environ, {"API_PASSWORD": "local_dev_password"})
-def test_generate_ducking_db_passthrough():
+@patch("src.api_router._broker_reachable", return_value=True)
+def test_generate_ducking_db_passthrough(_mock_broker):
     """Ducking slider: dashboard dB value reaches the Celery task."""
     from src.api_router import limiter
     limiter.reset()
@@ -442,7 +469,8 @@ def test_generate_ducking_db_passthrough():
 
 
 @patch.dict(os.environ, {"API_PASSWORD": "local_dev_password"})
-def test_generate_ducking_db_clamped():
+@patch("src.api_router._broker_reachable", return_value=True)
+def test_generate_ducking_db_clamped(_mock_broker):
     """Ducking slider: out-of-range dB is clamped to [-30, -6], not queued raw."""
     from src.api_router import limiter
     limiter.reset()

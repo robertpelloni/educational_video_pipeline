@@ -81,4 +81,11 @@ We have successfully built the foundation for an **Automated Educational Video C
 - Muse.ai sweep **declined/blocked**: tab `(2) Chat — Bobbi` (t11) observed but thread context for this repo is unverifiable read-only, and posting into the live account is an external send without the required multi-model pass — left to Robert. No tabs touched.
 - Triage: P0 none. P1 (pre-existing, corroborated): broker-down dispatch blocks the event loop — needs async dispatch or fail-fast broker check. P2 (open): dead `App.css` removal needs `git rm` + build check.
 
+## P1 broker-hang fix (2026-12-21, VERIFIED: 132 passed, pushed)
+- Root cause: with Redis down, `run_pipeline_task.delay()` / `transition_order_status.delay()` block the single event loop in kombu connection retries instead of raising — every route hangs, not just the dispatch call.
+- Fix in `src/api_router.py`: new `_broker_reachable()` socket probe (0.5s timeout, same logic the `/status` check used — now refactored to share it); `POST /generate` and `POST /orders` return **503** before touching Celery. `openapi.json` regenerated from the live app (only the two 503 additions).
+- Tests in `tests/test_api.py`: 9 dispatch tests now patch the helper True; the old broker-failure test (which asserted the bubble-up exception) rewritten to assert 503 + `delay` never called; new orders-503 test and helper-false-on-closed-port test. Full suite: **132 passed**.
+- Muse.ai leg re-attempted read-only: tab `(2) Chat — Bobbi` (t11) confirmed present via fresh `:9222/json/list`, but repo thread context is unverifiable from tab metadata and the no-touch constraint rules out activation — no post made (external-send gate + unverifiable context), steering stays with Robert.
+- Dependabot triage (reported): 1 critical on default branch (ID 11); deps are unpinned (`requirements.txt`, `frontend/package.json`), so the exact package needs the Dependabot console to identify — no blind bumps made.
+
 Resume executing recommendations sequentially and autonomously based on the `ROADMAP.md`!

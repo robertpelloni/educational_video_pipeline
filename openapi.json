@@ -38,6 +38,9 @@
           "429": {
             "description": "Too Many Requests"
           },
+          "503": {
+            "description": "Service Unavailable - Queue broker unreachable"
+          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -235,6 +238,9 @@
           },
           "429": {
             "description": "Too Many Requests"
+          },
+          "503": {
+            "description": "Service Unavailable - Queue broker unreachable"
           },
           "422": {
             "description": "Validation Error",
