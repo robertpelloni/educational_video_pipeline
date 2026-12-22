@@ -53,3 +53,10 @@
 - [x] Verified read-only: Edge `:9222/json/list` 200, `Muse` tab present, no activation/post (external-send gate).
 - [ ] Unknown/blocked: clock elapsed (no shell clock), pytest/build, live crawl, Muse.ai debate + consensus, push. Queued until host recovers.
 - [x] Live QA read-only this pass: Edge 200 (Muse present, no post); `:8000`/`:5173` refused, servers not started; shell + clock blockers recorded in `HANDOFF.md`.
+
+### Loop 2026-12-22 (/loop 29m — shell recovered via escalation, 135 passed)
+- [x] Context restore: `VISION/MEMORY/ROADMAP/TODO/DEPLOY/HANDOFF/CHANGELOG/IDEAS/README/TEST_GAPS` read; secrets sweep placeholders only (`local_dev_password`, `your_secure_password`, `API_PASSWORD` refs, `client_secrets.json`/`token.json` notes) — nothing copied, no rotation.
+- [x] Git sanitization: `main` in sync with `origin/main` (0/0); no submodules (no `.gitmodules`); two feat branches 78/106 behind (stale ancestors of merged Protocol #281, nothing to merge); only `HANDOFF.md` modified + untracked relay/report scratch files.
+- [x] Full suite: **135 passed** (slowapi Python 3.16 deprecation warnings only) — Tier-1 `transition_duration` 7-arg chain + canvas-aware SD + ducking clamp now **verified run**, not UNRUN.
+- [x] Edge `:9222/json/list` read-only: 34 targets; `Chat — Bobbi` (`https://muse.ai/`) present; no activation/post (external-send gate + unverifiable thread context); multi-model consensus **unknown**, steering stays with Robert.
+- [x] Live route matrix on `:8021` (staged uvicorn, then terminated; TimeWait only, no listener/jobs): `GET /status` 200 (`0.3.1`, `redis_connected False`); `POST /generate` no-creds 401, with-creds 503 fail-fast; `GET /tasks/%20` 400; `POST /orders` blank 400. `npm run build` green (9.93s). Commit/push `HANDOFF.md` + `TODO.md` only; untracked scratch files left in place.
