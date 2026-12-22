@@ -127,3 +127,8 @@
 - [x] In-process matrix (TestClient, real app, zero side effects): `/status` 200, `/docs` 200, `/openapi.json` 200, `/generate` 401/503, `/auth/verify` 200, `/tasks/%20` 401 no-creds, `/orders` blank 422, `/analytics` 200 stub, `/submit` 401 no-creds. Socket-level HTTP stays blocked — not claimed green.
 - [x] Muse.ai read-only (129 targets, `Muse` present, no post — external-send gate); consensus unknown, steering with Robert.
 - [ ] Push `HANDOFF.md` + `TODO.md` only. P0 none; P1 none open; P2 Dependabot ID 11, white-label gap.
+
+### Loop 2026-12-22 /loop 29m — static re-verify + live refused (this pass)
+- [x] Verified static: `src/config.py` SCHEMA keys; `ffmpeg_engine` `xfade`/`acrossfade` + `volume {dB}dB`; `audio_engine` WordBoundary→SRT; `ingestion_engine` 404 `ValueError`; `youtube_publisher` private-by-default; `image_engine` canvas fan-out; `worker.py` 7-arg + clamps; `api_router` 7 routes + `_broker_reachable` + `/submit` test-only label; `App.jsx` blank-id tooltips; `VERSION.md` 0.3.1 single-source.
+- [x] Live refused: `muse.powershell` still `windows_elevated setup_required` (no retry per tool guidance); `web_fetch http://127.0.0.1:9222/json/list` refused 10061 — no Edge crawl, no Muse.ai post (external-send gate). No pytest/build/commit/push (ladder: checks could not run).
+- [ ] Recovery (Robert, shell-healthy): `pytest`, `vite build`, staged `:8021` probes, read-only `:9222`, versioned push. P0 none; P1 none open; P2 Dependabot ID 11, white-label gap.
