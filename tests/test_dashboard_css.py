@@ -61,3 +61,12 @@ def test_text_muted_defined():
     with open(INDEX_CSS, "r", encoding="utf-8") as f:
         css = f.read()
     assert "--text-muted" in css
+
+
+def test_h1_has_own_line_height():
+    """h1 must set its own line-height: :root uses a percentage line-height
+    whose computed px value is inherited, so 56px h1 lines overlap."""
+    with open(INDEX_CSS, "r", encoding="utf-8") as f:
+        css = f.read()
+    block = re.search(r"h1\s*\{(.*?)\}", css, re.DOTALL).group(1)
+    assert "line-height" in block
