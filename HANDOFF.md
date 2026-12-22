@@ -780,3 +780,8 @@ Shell refused setup and no pytest/build/git/server/CDP-write ran; file reads plu
 - Git: `main` in sync with `origin/main` (fetch verified 0/0); no submodules; docs-only delta (`HANDOFF.md` + `TODO.md`); untracked relay/report scratch files left in place. Version single-source holds: `VERSION.md` 0.3.1.
 - Edge `:9222/json/list` 200 read-only: 6 targets in this snapshot (libjruntime, Omnifeed, sync dialog, about:blank + workers); no Muse.ai tab present, no activation/post. Muse.ai sweep + Gemini/ChatGPT consensus unknown (no thread context + external-send gate); steering stays with Robert.
 - Triage: P0 none; P1 none open; P2 Dependabot ID 11, white-label gap. No deploys/sends, no billing/credential moves. Secrets placeholders only.
+
+## Loop 2026-12-22 /loop 29m — route-manifest crawl live (this pass)
+- Clock: shell `Get-Date` 21:05:22 UTC vs last push 21:03:24 UTC — ~2m elapsed, ~27m remaining in the 29m box.
+- Live verified: `pytest tests/ -q` 136 passed (49.82s fresh); staged `uvicorn :8021` socket matrix 9/9 with dev creds (all 200 except `/generate` 503 fail-fast + `/orders` blank 400), stopped by PID; Edge `:9222/json/list` 200 (6 targets, no Muse.ai tab, no activation/post); `App.jsx` 20+ interactive controls all wired (studio/client forms, sliders, checkboxes, task/analytics/order/auth controls + blank-id tooltips).
+- Muse.ai sweep stays gated (no thread context + external send needs 2-model pass + Robert go-ahead). Triage: P0 none; P1 none open; P2 Dependabot ID 11, white-label gap. Docs-only delta.

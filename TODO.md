@@ -132,3 +132,8 @@
 - [x] Verified static: `src/config.py` SCHEMA keys; `ffmpeg_engine` `xfade`/`acrossfade` + `volume {dB}dB`; `audio_engine` WordBoundary→SRT; `ingestion_engine` 404 `ValueError`; `youtube_publisher` private-by-default; `image_engine` canvas fan-out; `worker.py` 7-arg + clamps; `api_router` 7 routes + `_broker_reachable` + `/submit` test-only label; `App.jsx` blank-id tooltips; `VERSION.md` 0.3.1 single-source.
 - [x] Live refused: `muse.powershell` still `windows_elevated setup_required` (no retry per tool guidance); `web_fetch http://127.0.0.1:9222/json/list` refused 10061 — no Edge crawl, no Muse.ai post (external-send gate). No pytest/build/commit/push (ladder: checks could not run).
 - [ ] Recovery (Robert, shell-healthy): `pytest`, `vite build`, staged `:8021` probes, read-only `:9222`, versioned push. P0 none; P1 none open; P2 Dependabot ID 11, white-label gap.
+
+### Loop 2026-12-22 /loop 29m — Edge route-manifest crawl live (this pass)
+- [x] Clock: now 21:05 UTC, last push 21:03 UTC — ~2m elapsed, ~27m remaining in 29m box.
+- [x] Live verified: `pytest` 136 passed (49.82s); staged `:8021` socket matrix 9/9 (`/status` `/docs` `/openapi.json` `/analytics` `/tasks` 200, `/auth/verify` `/submit` 200, `/generate` 503 fail-fast, `/orders` blank 400); Edge `:9222` 200 read-only (6 targets, no Muse tab, no post); `App.jsx` 20+ controls all wired (forms/inputs/selects/buttons + tooltips).
+- [ ] Muse.ai sweep stays gated (no thread context + external-send gate). P0 none; P1 none open; P2 Dependabot ID 11, white-label gap.
