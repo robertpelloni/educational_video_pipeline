@@ -730,3 +730,24 @@ Shell refused setup and no pytest/build/git/server/CDP-write ran; file reads plu
 - Edge `:9222/json/list` read-only: 120 targets, no Muse/Bobbi tab in this snapshot; no activation/post. Muse.ai sweep + Gemini/ChatGPT consensus **unknown**; steering stays with Robert.
 - Branches: two feat branches 88/116 behind `main` with zero ahead (stale ancestors, nothing to merge); no submodules; diff is docs-only. Secrets placeholders only — nothing copied.
 - Triage: P0 none; P1 none open; P2 Dependabot ID 11, white-label gap. Docs-only delta; commit/push `HANDOFF.md` + `TODO.md` only.
+
+## Loop 2026-12-22 /loop 29m — shell blocked, static + Edge read-only (nothing pushed)
+- Shell `muse.powershell` refused start (`sandbox enforcement unavailable: windows_elevated setup_required` — env failure before execution); no retry, so no pytest/build/git/server/CDP-write ran. Prior 136-passed stays reported, not re-verified this pass.
+- Verified static via search: `src/api_router.py` keeps `_broker_reachable` (5 hits: def + 4 call sites) + 7 `@app` routes; `global_music_volume_db` + `transition_duration` chains present across `api_router`/`worker`/`config`/`ffmpeg_engine`/`useDataFetch`/`App.jsx`; zero `App.css` content hits (P2 removal holds); zero `data-theme` in `frontend/src` (white-label gap, not built unasked); `STUB_NOT_SIGNAL` stays in `src/analytics_engine.py`. Secrets: placeholders only (`local_dev_password` in vite/playwright config, `your_secure_password` in `DEPLOY.md`, `API_PASSWORD` env refs, `client_secrets.json`/`token.json` notes) — nothing copied, no rotation.
+- Verified read-only via `web_fetch`: Edge `:9222/json/list` 200 (~164KB persisted); sampled slices show Borg/HyperNexus/Emperor Musk/project pages + ad-iframe news page, no `muse.ai` entry in sampled slices; no activation/post (external-send gate + unverifiable repo thread context). Muse.ai sweep + Gemini/ChatGPT consensus unknown; steering stays with Robert.
+- Triage: P0 none; P1 none open; P2 Dependabot ID 11, white-label gap. No commit/push (ladder: checks could not run). No deploys/sends, no billing/credential moves.
+
+## Loop close-out recovery attempt — shell still unavailable (nothing pushed)
+- Fresh `muse.powershell` probe refused before start (`sandbox enforcement unavailable: windows_elevated setup_required`); per runtime guidance no retry was made, so pytest/build/git/live-probe/push legs did not run. Prior static chains stay as last recorded; no source edits made.
+- Remaining for a shell-healthy pass: `python -m pytest tests/ -q`, `npm --prefix frontend run build`, staged `:8021`/vite probes, read-only `:9222/json/list`, versioned commit + push of `HANDOFF.md` + `TODO.md`. Muse.ai sweep stays gated (external send needs 2-model pass + Robert go-ahead).
+
+## Loop Tier-1 close-out — extended file-tools audit (shell-gated legs pending)
+- Verified static (this pass, file tools): ingestion Wikipedia-only with 404 `ValueError`; LLM mock fallback labeled on missing `OPENAI_API_KEY`; SD canvas fan-out landscape-first; audio SRT helpers intact; tray POSIX-only loud `pgrep` error; YouTube private-by-default resumable upload; TikTok/IG/X stub IDs without creds; analytics `STUB_NOT_SIGNAL` random metrics.
+- Verified static: 7 API routes + `/docs` + `/openapi.json`; `/generate` + `/orders` 503 fail-fast via `_broker_reachable`; `/status` unauth with `redis_connected`; `/submit` labeled test-only probe; `/analytics` stub-backed; `/tasks` `UNKNOWN` on broker trouble. Ducking `[-30,-6]` + transition clamps in `api_router.py`/`worker.py`; `useDataFetch` forwards both.
+- Triage: P0 none; P1 none open; P2 Dependabot ID 11, white-label gap. No commit/push (ladder: shell-gated checks could not run). No deploys/sends, no billing/credential moves. Muse.ai posts stay gated.
+
+## Loop 2026-12-22 /loop 29m — escalated shell, 136 + build + Edge read-only (this pass)
+- Verified run: `pytest tests/ -q` 136 passed (86.87s, slowapi warnings only); `vite build` green (4.46s). Git: `main` in sync with `origin/main` (0/0, fetch verified); no submodules; stale feat branches `feat/automated-video-pipeline-*` + `feat/unified-dashboard-tray-manager-*` named, nothing merged/dropped; untracked relay/report scratch files + `frontend/playwright.config.js` left in place.
+- Verified read-only: Edge `:9222/json/list` 129 targets; `Muse` tab present; no activation/post (external-send gate). Consensus unknown; steering stays with Robert.
+- Verified static: zero `App.css` hits; no `data-theme` (white-label P2); `STUB_NOT_SIGNAL` intact; secrets placeholders only. Staged `:8021` Start-Job probe refused (no listener, session terminated, nothing left running); live route matrix stays queued — no false-green, behavior rests on the 136-passed suite.
+- Triage: P0 none; P1 none open; P2 Dependabot ID 11, white-label gap. Docs-only delta; no deploys/sends, no billing/credential moves.

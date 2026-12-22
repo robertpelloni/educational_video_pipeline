@@ -105,3 +105,19 @@
 - [x] `pytest tests/ -q` **136 passed** (59.52s, exit 0); `vite build` green (6.83s); chains hold via search; zero `App.css` hits; no `data-theme` (white-label gap); secrets placeholders only.
 - [x] Edge read-only: 120 targets, no Muse tab this snapshot; no activation/post. Consensus unknown; steering stays with Robert.
 - [ ] Push `HANDOFF.md` + `TODO.md` only (docs-only delta). P0 none; P1 none open; P2 Dependabot ID 11, white-label gap.
+
+### Loop 2026-12-22 /loop 29m — shell blocked, static + Edge read-only (nothing pushed)
+- [x] Verified static: `_broker_reachable` 5 hits + 7 routes in `src/api_router.py`; ducking/transition chains hold; zero `App.css` hits; zero `data-theme` in `frontend/src`; `STUB_NOT_SIGNAL` in `analytics_engine.py`; secrets placeholders only.
+- [x] Verified read-only: Edge `:9222/json/list` 200 (~164KB); no `muse.ai` in sampled slices; no activation/post (external-send gate). Consensus unknown.
+- [ ] Blocked: pytest/build/live crawl/push pending shell recovery. P0 none; P1 none open; P2 Dependabot ID 11, white-label gap.
+
+### Loop Tier-1 close-out — extended file-tools audit (shell-gated legs pending)
+- [x] Verified static: ingestion Wikipedia-only (`fetch_wikipedia_summary` + 404 `ValueError`); LLM mock fallback labeled (`OPENAI_API_KEY` missing path); image canvas fan-out (`landscape 1920x1080` else portrait); audio SRT helpers intact; tray POSIX-only loud error (`pgrep` missing path); YouTube private-by-default resumable upload; TikTok/IG/X stub IDs without creds; analytics `STUB_NOT_SIGNAL` random metrics.
+- [x] Verified static: API 7 routes + `/docs` + `/openapi.json`; `/generate` + `/orders` 503 fail-fast; `/status` unauth + `redis_connected`; `/submit` test-only probe; `/analytics` stub-backed; `/tasks` `UNKNOWN` on broker trouble. Ducking clamp `[-30,-6]` + transition clamp in `api_router.py`/`worker.py`; `useDataFetch` forwards both fields.
+- [ ] Shell-gated: pytest, vite build, staged `:8021`/vite probes, Edge read-only re-snapshot, versioned commit + push. Muse.ai posts stay gated (no external send).
+
+### Loop 2026-12-22 /loop 29m — escalated shell, 136 + build + Edge read-only (this pass)
+- [x] `pytest tests/ -q` **136 passed** (86.87s, slowapi-py3.15 warnings only); `vite build` green (4.46s); `main` in sync with `origin/main` (0/0); no submodules; stale feat branches named, nothing merged/dropped.
+- [x] Edge `:9222/json/list` read-only: 129 targets; `Muse` (`https://muse.ai/`) present; no activation/post (external-send gate). Consensus unknown; steering stays with Robert.
+- [x] Gaps hold: zero `App.css` hits (P2 closed); no `data-theme` (white-label P2); `STUB_NOT_SIGNAL` intact; secrets placeholders only. Staged `:8021` Start-Job probe refused (no listener); live matrix stays queued, no false-green — behavior rests on 136-passed suite. Docs-only delta.
+- [ ] Push `HANDOFF.md` + `TODO.md` only. P0 none; P1 none open; P2 Dependabot ID 11, white-label gap.
