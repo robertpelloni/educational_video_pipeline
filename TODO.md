@@ -75,3 +75,8 @@
 ### Loop terminal blocker — shell + fetch refused, live legs queued (file-tools only, nothing pushed)
 - [x] Terminal blocker recorded in `HANDOFF.md`: shell never started, fetch denied, no retry; static QA manifest + VISION audit preserved; no commit/push, deploy, send, billing, or credential moves.
 - [ ] Recovery (Robert, shell-healthy repo root): `python -m pytest tests/ -q`; `npm --prefix frontend run build`; stage `:8021`/`:5191`, read-only `:9222/json/list`, Muse.ai only within ladder; push only on green.
+
+### Loop 2026-12-22 /loop 29m — escalated shell, 136 passed + vite green (this pass)
+- [x] Full suite verified: `pytest tests/ -q` **136 passed** (73.61s, slowapi warnings only); `vite build` green (8.20s); Tier-1 ducking/transition chains verified via search; no source edits (docs-only delta).
+- [x] Edge `:9222/json/list` 200 read-only: `Chat — Bobbi` thread `841f6c0d` present; no activation/post (external-send gate); consensus unknown, steering stays with Robert; secrets placeholders only.
+- [x] Triage: P0 none; P1 none open; P2 Dependabot ID 11, white-label gap. Commit/push `HANDOFF.md` + `TODO.md` only; untracked relay/report scratch files left in place.
