@@ -712,3 +712,21 @@ Shell refused setup and no pytest/build/git/server/CDP-write ran; file reads plu
 - P2 correction: `frontend/src/App.css` is **gone** (dir lists only `App.jsx`/`dashboard.css`/`index.css`/`main.jsx`) — the dead-code removal landed; P2 closed. Remaining P2s: Dependabot ID 11 (console ID needed, deps unpinned so no blind bumps), white-label gap (no `data-theme`/tenant mechanism — not built unasked).
 - Secrets sweep: placeholders/location notes only (`local_dev_password`, `API_PASSWORD` env refs, `client_secrets.json`/`token.json` notes) — nothing copied, no rotation.
 - Triage: P0 none; P1 none open. Docs-only delta; no deploys/sends, no billing/credential moves.
+
+## Loop 2026-12-22 /loop 29m — shell-blocked static + Edge read-only (nothing pushed)
+- Shell `muse.powershell` never started (`sandbox enforcement unavailable: windows_elevated setup_required`); no retry, so no pytest/build/git/server/CDP-write ran. Prior 136-passed stays reported, not re-verified.
+- Verified static via search: 7 `@app` routes; ducking/transition chains hold (`api_router`/`worker`/`config`/`ffmpeg_engine`/`useDataFetch`/`App.jsx`); `VERSION.md` 0.3.1; zero `App.css` content hits (P2 removal holds); no `data-theme` in `frontend/src` (white-label gap, not built unasked). Secrets placeholders only (`local_dev_password`, `your_secure_password`, `API_PASSWORD` refs, `client_secrets.json`/`token.json` notes) — nothing copied.
+- Verified read-only via `web_fetch`: Edge `:9222/json/list` 200 (~175KB); `Chat — Bobbi` (`https://muse.ai/`) present; no activation/post (external-send gate + unverifiable repo thread context). Muse.ai sweep + multi-model consensus unknown; steering stays with Robert.
+- Triage: P0 none; P1 none open; P2 Dependabot ID 11, white-label gap. No commit/push (ladder: checks could not run). No deploys/sends, no billing/credential moves.
+
+## Loop /loop 29m docs-sync close-out (file-tools only, shell blocked)
+- Elapsed vs 29m budget: **unknown** — no shell clock and `web_fetch` approval-gated this run, so no timestamp source; no budget consumed by a commit/push leg (none attempted).
+- Verified (file-search, this pass): `_broker_reachable` + `global_music_volume_db` in `src/api_router.py`; `transition_duration` chain (`api_router`/`worker`/`config`/`useDataFetch`/`App.jsx`); zero `App.css`/`data-theme` hits under `frontend/src` (P2 removal holds, white-label gap stays reported, not built).
+- Reported (prior passes, not re-verified): 136 passed pytest, `vite build` green, TestClient/live matrices, Edge read-only snapshots.
+- Blocked pending shell recovery — exact recovery: `python -m pytest tests/ -q`; `npm --prefix frontend run build`; stage `uvicorn src.api_router:app --port 8021` + isolated vite port for live probes; read-only `http://127.0.0.1:9222/json/list` (no activation/post); `git add HANDOFF.md TODO.md` + versioned commit + `git push`. Muse.ai sweep + multi-model consensus stay gated (2-model unanimous pass + Robert go-ahead). No deploys/sends, no billing/credential moves. `ROADMAP.md`/`CHANGELOG.md` unchanged (no behavior change, no version bump).
+
+## Loop 2026-12-22 /loop 29m — escalated shell, 136 + build verified (this pass)
+- Checks **verified**: `pytest tests/ -q` **136 passed** (59.52s clean re-run, exit 0; first piped run showed the same 136 passed with a wrapper exit-code artifact); `npm --prefix frontend run build` green (6.83s). Tier-1 chains hold via search (`transition_duration`/`global_music_volume_db`/`_broker_reachable` across `api_router`/`worker`/`config`/`ffmpeg_engine`); zero `App.css` hits (P2 removal holds); no `data-theme` in `frontend/src` (white-label gap, not built unasked).
+- Edge `:9222/json/list` read-only: 120 targets, no Muse/Bobbi tab in this snapshot; no activation/post. Muse.ai sweep + Gemini/ChatGPT consensus **unknown**; steering stays with Robert.
+- Branches: two feat branches 88/116 behind `main` with zero ahead (stale ancestors, nothing to merge); no submodules; diff is docs-only. Secrets placeholders only — nothing copied.
+- Triage: P0 none; P1 none open; P2 Dependabot ID 11, white-label gap. Docs-only delta; commit/push `HANDOFF.md` + `TODO.md` only.

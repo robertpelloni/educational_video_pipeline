@@ -90,3 +90,18 @@
 - [x] Backend matrix 16/16 live on staged `:8021` (dev creds, dead broker by design; stopped after; log corroborates): status/docs/openapi 200, generate 401/503/401/503 (QA payload + clamp probe), auth 401/200, submit 200, analytics 200/400, orders 400/503, tasks 400/200 UNKNOWN. Zero side effects.
 - [x] Dashboard 6/6 live on staged `:5191` (proxy retarget reverted; stopped after): `/` + both stylesheets + proxied `/api/status|analytics|tasks` 200. Branch-click reported (rests on prior verified 2/2). Edge list read-only (no Muse tab this snapshot; no activation/post). CDP listeners unavailable — telemetry via server log + HTTP probes.
 - [x] Triage: P0 none; P1 none open; P2 Dependabot ID 11, white-label gap. Docs-only delta; commit/push `HANDOFF.md` + `TODO.md` only.
+
+### Loop 2026-12-22 /loop 29m — shell-blocked static + Edge read-only (nothing pushed)
+- [x] Verified static: 7 API routes; ducking/transition chains hold; `VERSION.md` 0.3.1; zero `App.css` hits (P2 holds); no `data-theme` in `frontend/src` (white-label gap); secrets placeholders only.
+- [x] Verified read-only: Edge `:9222/json/list` 200; `Chat — Bobbi` present; no activation/post (external-send gate).
+- [ ] Blocked: pytest/build/live crawl, Muse.ai sweep + consensus, push — pending shell recovery. P0 none; P1 none open; P2 Dependabot ID 11, white-label gap.
+
+### Loop /loop 29m docs-sync close-out (file-tools only)
+- [x] Verified static: `_broker_reachable` + ducking in `api_router.py`; `transition_duration` end-to-end; zero `App.css`/`data-theme` hits in `frontend/src`.
+- [x] Docs synced: `HANDOFF.md` close-out with verified-vs-reported labels; `ROADMAP.md`/`CHANGELOG.md` unchanged (no behavior change, no version bump).
+- [ ] Recovery (shell-healthy): `python -m pytest tests/ -q`; `npm --prefix frontend run build`; staged `:8021`/vite probes; read-only `:9222/json/list`; `git add HANDOFF.md TODO.md` + versioned commit + push. Muse.ai sweep gated (2-model pass + Robert go-ahead).
+
+### Loop 2026-12-22 /loop 29m — escalated shell, 136 + build verified (this pass)
+- [x] `pytest tests/ -q` **136 passed** (59.52s, exit 0); `vite build` green (6.83s); chains hold via search; zero `App.css` hits; no `data-theme` (white-label gap); secrets placeholders only.
+- [x] Edge read-only: 120 targets, no Muse tab this snapshot; no activation/post. Consensus unknown; steering stays with Robert.
+- [ ] Push `HANDOFF.md` + `TODO.md` only (docs-only delta). P0 none; P1 none open; P2 Dependabot ID 11, white-label gap.
