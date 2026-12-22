@@ -137,3 +137,8 @@
 - [x] Clock: now 21:05 UTC, last push 21:03 UTC — ~2m elapsed, ~27m remaining in 29m box.
 - [x] Live verified: `pytest` 136 passed (49.82s); staged `:8021` socket matrix 9/9 (`/status` `/docs` `/openapi.json` `/analytics` `/tasks` 200, `/auth/verify` `/submit` 200, `/generate` 503 fail-fast, `/orders` blank 400); Edge `:9222` 200 read-only (6 targets, no Muse tab, no post); `App.jsx` 20+ controls all wired (forms/inputs/selects/buttons + tooltips).
 - [ ] Muse.ai sweep stays gated (no thread context + external-send gate). P0 none; P1 none open; P2 Dependabot ID 11, white-label gap.
+
+### Loop 2026-12-22 /loop 29m — extended E2E (this pass)
+- [x] Clock 21:14 UTC (~11m elapsed, ~18m left). API restaged `:8021` 4/4 live: `/status` 200, `/generate` clamp-probe 503 fail-fast, empty-topic 503 (broker check first), `/tasks/blank-id` 200 UNKNOWN. Prior 9/9 + 136-passed preserved (no source touched).
+- [x] Edge `:9222` 200 read-only (6 targets, no Muse tab, no post). Dist on disk verified (`index.html` + css/js); staged `:5191` serve failed twice (npm-preview PID gone + `http.server` probe fail, ports free after, no orphans) — recorded blocked, not green.
+- [ ] Muse.ai sweep gated. P0 none; P1 none open; P2 Dependabot ID 11, white-label gap.

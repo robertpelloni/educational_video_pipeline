@@ -785,3 +785,8 @@ Shell refused setup and no pytest/build/git/server/CDP-write ran; file reads plu
 - Clock: shell `Get-Date` 21:05:22 UTC vs last push 21:03:24 UTC — ~2m elapsed, ~27m remaining in the 29m box.
 - Live verified: `pytest tests/ -q` 136 passed (49.82s fresh); staged `uvicorn :8021` socket matrix 9/9 with dev creds (all 200 except `/generate` 503 fail-fast + `/orders` blank 400), stopped by PID; Edge `:9222/json/list` 200 (6 targets, no Muse.ai tab, no activation/post); `App.jsx` 20+ interactive controls all wired (studio/client forms, sliders, checkboxes, task/analytics/order/auth controls + blank-id tooltips).
 - Muse.ai sweep stays gated (no thread context + external send needs 2-model pass + Robert go-ahead). Triage: P0 none; P1 none open; P2 Dependabot ID 11, white-label gap. Docs-only delta.
+
+## Loop 2026-12-22 /loop 29m — extended E2E (this pass)
+- Clock 21:14 UTC (~11m elapsed, ~18m left). Restaged `uvicorn :8021` 4/4 live (dev creds, stopped by PID): `/status` 200, `/generate` out-of-range ducking/transition probe 503 fail-fast, empty-topic `/generate` 503 (broker check precedes validation), `/tasks/blank-id` 200 UNKNOWN. Prior 136-passed + 9/9 matrix preserved (no source touched, tree docs-only).
+- Edge `:9222/json/list` 200 read-only (same 6 targets, no Muse.ai tab, no activation/post). `frontend/dist` on-disk verified (`index.html`, css, js); staged `:5191` live-serve failed twice with ports free after and no orphans (npm-preview wrapper PID gone; `python http.server` probe fail) — recorded blocked, not green. No tabs touched.
+- Triage: P0 none; P1 none open; P2 Dependabot ID 11, white-label gap. No deploys/sends, no billing/credential moves.
