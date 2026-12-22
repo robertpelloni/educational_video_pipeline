@@ -121,3 +121,9 @@
 - [x] Edge `:9222/json/list` read-only: 129 targets; `Muse` (`https://muse.ai/`) present; no activation/post (external-send gate). Consensus unknown; steering stays with Robert.
 - [x] Gaps hold: zero `App.css` hits (P2 closed); no `data-theme` (white-label P2); `STUB_NOT_SIGNAL` intact; secrets placeholders only. Staged `:8021` Start-Job probe refused (no listener); live matrix stays queued, no false-green — behavior rests on 136-passed suite. Docs-only delta.
 - [ ] Push `HANDOFF.md` + `TODO.md` only. P0 none; P1 none open; P2 Dependabot ID 11, white-label gap.
+
+### Loop E2E follow-up — :8021 diagnosis + in-process matrix (this pass)
+- [x] Diagnosis: socket bind `:8021` ok (sandbox allows listeners); `src.api_router` imports clean; uvicorn never listens under `Start-Job` (60s, empty log) or `Start-Process` (44s, empty logs); own PID killed, `PORT-FREE` confirmed, no orphans.
+- [x] In-process matrix (TestClient, real app, zero side effects): `/status` 200, `/docs` 200, `/openapi.json` 200, `/generate` 401/503, `/auth/verify` 200, `/tasks/%20` 401 no-creds, `/orders` blank 422, `/analytics` 200 stub, `/submit` 401 no-creds. Socket-level HTTP stays blocked — not claimed green.
+- [x] Muse.ai read-only (129 targets, `Muse` present, no post — external-send gate); consensus unknown, steering with Robert.
+- [ ] Push `HANDOFF.md` + `TODO.md` only. P0 none; P1 none open; P2 Dependabot ID 11, white-label gap.
