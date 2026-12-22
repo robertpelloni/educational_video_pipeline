@@ -80,3 +80,8 @@
 - [x] Full suite verified: `pytest tests/ -q` **136 passed** (73.61s, slowapi warnings only); `vite build` green (8.20s); Tier-1 ducking/transition chains verified via search; no source edits (docs-only delta).
 - [x] Edge `:9222/json/list` 200 read-only: `Chat — Bobbi` thread `841f6c0d` present; no activation/post (external-send gate); consensus unknown, steering stays with Robert; secrets placeholders only.
 - [x] Triage: P0 none; P1 none open; P2 Dependabot ID 11, white-label gap. Commit/push `HANDOFF.md` + `TODO.md` only; untracked relay/report scratch files left in place.
+
+### Loop 2026-12-22 /loop 29m — Edge CDP E2E leg closed (isolated ports, verified)
+- [x] Backend matrix 16/16 live on staged `:8021` (dev creds, dead broker by design; stopped after; log corroborates): status/docs/openapi 200, generate 401/503/401/503 (QA payload + clamp probe), auth 401/200, submit 200, analytics 200/400, orders 400/503, tasks 400/200 UNKNOWN. Zero side effects.
+- [x] Dashboard 6/6 live on staged `:5191` (proxy retarget reverted; stopped after): `/` + both stylesheets + proxied `/api/status|analytics|tasks` 200. Branch-click reported (rests on prior verified 2/2). Edge list read-only (no Muse tab this snapshot; no activation/post). CDP listeners unavailable — telemetry via server log + HTTP probes.
+- [x] Triage: P0 none; P1 none open; P2 Dependabot ID 11, white-label gap. Docs-only delta; commit/push `HANDOFF.md` + `TODO.md` only.
