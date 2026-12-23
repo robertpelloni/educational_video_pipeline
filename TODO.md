@@ -163,3 +163,38 @@
 - [x] Verified live on staged `:8021` (dev creds, dead broker, stopped by PID, zero side effects): `status`/`docs`/`openapi.json` 200, `tasks/%20` 400, `generate` QA payload 503 fail-fast, `analytics/QA-AUDIT-TEST` 200 stub, `submit` 200, `orders` minimal-body 422 (validation before Celery; blank-id 400 covered by suite). `frontend/dist` present (`index.html` + css/js).
 - [x] Verified read-only: Edge `:9222/json/list` 200 (5 targets: Copilot, `about:blank`, sync dialog, 2 service workers); no `muse.ai` tab this snapshot; no activation/post (external-send gate); consensus unknown, steering stays with Robert.
 - [ ] Commit + push `HANDOFF.md` + `TODO.md` only (checks green per ladder). P0 none; P1 none open; P2 Dependabot ID 11, white-label gap. No deploys/sends, no billing/credential moves.
+
+### Loop 2026-12-22 /loop 29m — shell terminal-failed, Edge refused (this pass, file-tools only)
+- [x] Verified static: 7 `@app` routes; ducking `[-30,-6]` + transition `[0,2]` + `_broker_reachable` 503; `worker.py` 7-arg + clamps; `useDataFetch` forwards both fields; `main.jsx` imports `index.css`; zero `App.css` hits (P2 removal holds); zero `data-theme` (white-label gap); `STUB_NOT_SIGNAL` intact; secrets placeholders only.
+- [x] Edge `:9222/json/list` refused (os 10061) — no CDP crawl, no Muse.ai attach, no tabs touched. Shell `muse.powershell` terminal-failed before start — no pytest/build/push ran.
+- [ ] Blocked: shell recovery, live pytest/build/crawl, commit + push of this docs delta. P0 none; P1 none open; P2 Dependabot ID 11, white-label gap.
+
+### Loop 2026-12-22 /loop 29m — shell blocked, Edge refused (this pass, file-tools only)
+- [x] Verified static: 7 `@app` routes (`/generate` 503 fail-fast, `/status` unauth, `/auth/verify`, `/submit` test-only probe, `/analytics/{id}`, `/orders` 503 fail-fast, `/tasks/{id}` UNKNOWN-safe) + `/docs` + `/openapi.json`; `GenerateRequest` ducking `[-30,-6]` + transition `[0,2]` + `_broker_reachable` (def + 4 call sites); `worker.py` 7-arg + clamps + canvas-aware SD; `config.py` SCHEMA keys; `ffmpeg_engine.py` `xfade`/`acrossfade`; `main.jsx` imports `index.css`; `App.jsx`/`useDataFetch` forward both fields; zero `App.css` file hits (P2 holds); zero `data-theme` (white-label gap, not built unasked); `STUB_NOT_SIGNAL` intact; secrets placeholders only — nothing copied.
+- [x] Edge `:9222/json/list` refused (os 10061 via `web_fetch`) — no CDP crawl, no Muse.ai attach/post (external-send gate), no tabs touched; consensus unknown, steering stays with Robert. Shell `muse.powershell` terminal-failed before start (`sandbox enforcement unavailable`), no retry — no pytest/build/push ran; prior 136-passed stays reported.
+- [ ] Blocked: shell recovery, live pytest/build/crawl, commit + push of this docs delta. P0 none; P1 none open; P2 Dependabot ID 11, white-label gap.
+
+### Loop 2026-12-23 /loop 29m — shell + Edge blocked (file-tools only, nothing pushed)
+- [x] Verified static: 7 `@app` routes; `_broker_reachable` def + 4 call sites; ducking `[-30,-6]` + transition `[0,2]`; `worker.py` 7-arg + clamps + canvas-aware SD; zero `App.css` hits (P2 removal holds); zero `data-theme` (white-label gap, not built unasked); `STUB_NOT_SIGNAL` intact; secrets placeholders only — nothing copied.
+- [x] Verified blocked: shell never started (`sandbox enforcement unavailable`), Edge `:9222` refused (os 10061) — no pytest/build/crawl/push ran; prior 136-passed stays reported. No tabs touched, no post (external-send gate); consensus unknown, steering stays with Robert.
+- [ ] Blocked: shell recovery, live pytest/build/crawl, commit + push of this docs delta. P0 none; P1 none open; P2 Dependabot ID 11, white-label gap.
+
+### Loop 2026-12-23 /loop 29m — file-tools re-verify (this pass, nothing pushed)
+- [x] Shell blocked + Edge refused; static holds (7 routes, ducking/transition, 7-arg worker, zero App.css, zero data-theme, STUB intact). Prior 136-passed reported.
+- [ ] Blocked: shell recovery, live pytest/build/crawl, versioned push. P0 none; P1 none open; P2 Dependabot ID 11, white-label gap.
+
+### Loop 2026-12-23 /loop 29m — docs-governance close-out (file-tools only, nothing pushed)
+- [x] Verified static this pass: 7 `@app` routes in `src/api_router.py`; `GenerateRequest` ducking + transition fields + clamps; `_broker_reachable` 503; `worker.py` 7-arg + clamps + canvas-aware SD; `STUB_NOT_SIGNAL` in `src/analytics_engine.py`; zero `data-theme` in `frontend/src`; zero `App.css` hits; secrets env-reads/location-notes only (`API_PASSWORD`, `OPENAI_API_KEY`, `TWITTER_API_KEY`, `client_secrets.json`/`token.json`) — nothing copied.
+- [x] Verified blocked: `muse.powershell` never started (`sandbox enforcement unavailable`); `web_fetch` Edge `:9222/json/list` refused (os 10061) — no pytest/build/crawl/push ran; prior 136-passed stays reported. No tabs touched, no post; consensus unknown, steering stays with Robert.
+- [ ] Blocked: shell recovery, live pytest/build/crawl, versioned push of `HANDOFF.md` + `TODO.md`. P0 none; P1 none open; P2 Dependabot ID 11, white-label gap.
+
+### Loop 2026-12-23 file-tools docs sync (nothing pushed)
+- [x] Verified static: 7 app routes; ducking [-30,-6] + transition [0,2] + broker 503; worker 7-arg + clamps + canvas-aware SD; dashboard sliders + useDataFetch forward both fields; zero App.css hits; zero data-theme; STUB intact; secrets placeholders only.
+- [x] Verified blocked: shell never started; Edge :9222 refused (os 10061). No pytest/build/crawl/push; prior 136-passed reported. No tabs touched, no post; consensus unknown.
+- [ ] Blocked: shell recovery, live pytest/build/crawl, versioned push. P0 none; P1 none open; P2 Dependabot ID 11, white-label gap.
+
+### Loop 2026-12-23 /loop 29m — escalated shell, 136 passed + build green (this pass)
+- [x] Verified run: `pytest tests/ -q` **136 passed** (102.83s, slowapi warnings only); `vite build` green (1.79s, 19 modules); in-process matrix `/status` 200 (`0.3.1`, `redis_connected False`), `/docs` 200, `/openapi.json` 200, `/generate` no-creds 401, zero side effects.
+- [x] Verified static: ducking `[-30,-6]` + transition `[0,2]` + `_broker_reachable` 503; `worker.py` 7-arg + clamps + canvas-aware SD; `App.jsx` sliders + `useDataFetch` forward both fields; zero `App.css` hits; zero `data-theme` (white-label gap, not built unasked); `STUB_NOT_SIGNAL` intact; secrets placeholders only — nothing copied.
+- [x] Edge `:9222/json/list` refused (empty curl + `web_fetch` os 10061) — no CDP crawl, no Muse.ai attach/post (external-send gate); consensus unknown, steering stays with Robert. Git: `main` in sync with `origin/main`; no submodules; untracked relay/report scratch files left in place.
+- [ ] Commit + push `HANDOFF.md` + `TODO.md` only (checks green per ladder). P0 none; P1 none open; P2 Dependabot ID 11, white-label gap. No deploys/sends, no billing/credential moves.
